@@ -242,7 +242,9 @@ func TestGatewayProxy(t *testing.T) {
 			t.Fatal(err)
 		}
 		resp.Body.Close()
-		if resp.Header.Get("Set-Cookie") != "" || !strings.HasPrefix(resp.Header.Get("Content-Security-Policy"), "sandbox") {
+		csp := resp.Header.Values("Content-Security-Policy")
+		if resp.Header.Get("Set-Cookie") != "" || len(csp) != 1 || !strings.HasPrefix(csp[0], "sandbox") ||
+			!strings.HasSuffix(csp[0], "frame-ancestors 'none'") || len(resp.Header.Values("X-Content-Type-Options")) != 1 {
 			t.Fatalf("headers = %v", resp.Header)
 		}
 	})

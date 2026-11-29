@@ -137,7 +137,7 @@ func (h *handlers) gateway() http.Handler {
 			res.Header.Del("Set-Cookie")
 			res.Header.Del("Access-Control-Allow-Origin")
 			// Files come from users; keep any HTML or SVG away from our origin.
-			res.Header.Set("Content-Security-Policy", "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'")
+			res.Header.Set("Content-Security-Policy", "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; "+frameAncestors)
 			res.Header.Set("X-Content-Type-Options", "nosniff")
 			return nil
 		},
@@ -240,6 +240,10 @@ func (h *handlers) gateway() http.Handler {
 		}
 		r.Body = http.MaxBytesReader(w, r.Body, 1<<30)
 
+		// The proxy adds the stack's headers to these rather than replacing
+		// them; ModifyResponse sets the gateway's own.
+		w.Header().Del("Content-Security-Policy")
+		w.Header().Del("X-Content-Type-Options")
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
 		proxy.ServeHTTP(rec, r.WithContext(ctx))
 

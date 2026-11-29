@@ -82,6 +82,7 @@ func New(deps Deps) http.Handler {
 	r.Use(requestLogger(deps.Logger))
 	r.Use(requestMetrics(deps.Metrics))
 	r.Use(middleware.Recoverer)
+	r.Use(securityHeaders)
 
 	pc := deps.Config.Projects
 	network := StackNetwork(deps.Config, deps.TLS)
