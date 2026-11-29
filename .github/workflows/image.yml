@@ -3,8 +3,12 @@
 # Docker Hub as supermixer/supermixer:0.2.0, :0.2 and :latest (not :0.2 or
 # :latest for a pre-release such as v0.2.0-rc.1).
 #
-# Needs the repository secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN (a
-# Docker Hub access token with Read & Write on supermixer/supermixer).
+# Then it sets the repository's page on Docker Hub from deploy/DOCKERHUB.md
+# (not for a pre-release).
+#
+# Needs the repository secrets DOCKERHUB_USERNAME and DOCKERHUB_TOKEN: a
+# Docker Hub access token with Read, Write, Delete on supermixer/supermixer
+# (Read & Write is enough to push, but not to change the page).
 name: Image
 
 on:
@@ -44,3 +48,11 @@ jobs:
           provenance: mode=max
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - uses: peter-evans/dockerhub-description@v5
+        if: ${{ !contains(github.ref_name, '-') }}
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: supermixer/supermixer
+          short-description: "Management plane for self-hosted Supabase: organizations, projects, access control and new stacks"
+          readme-filepath: ./deploy/DOCKERHUB.md
