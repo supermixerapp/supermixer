@@ -43,7 +43,7 @@
     "onlyInstanceAdminsCanSeeThis": "インスタンス管理者のみ表示できます"
   },
   "appShell": {
-    "youAreSignedInWithThe": "<warningicon/>既定のパスワードでサインインしています。<link>今すぐ変更</link>"
+    "youAreSignedInWithThe": "<warningicon/>既定のパスワードでサインインしています。<a>今すぐ変更</a>"
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "セルフホストの Supabase のための管理プレーン。",

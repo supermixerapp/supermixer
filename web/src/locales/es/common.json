@@ -43,7 +43,7 @@
     "onlyInstanceAdminsCanSeeThis": "Solo los administradores de la instancia pueden ver esto"
   },
   "appShell": {
-    "youAreSignedInWithThe": "<warningicon/>Has iniciado sesión con la contraseña predeterminada.<link>Cámbiala ahora</link>"
+    "youAreSignedInWithThe": "<warningicon/>Has iniciado sesión con la contraseña predeterminada.<a>Cámbiala ahora</a>"
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "El plano de gestión para tu Supabase autoalojado.",

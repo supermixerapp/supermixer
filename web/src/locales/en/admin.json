@@ -26,7 +26,7 @@
     "sentATestEmailTo": "Sent a test email to {{sentTo}}",
     "overview": "Overview",
     "thisSupermixerInstanceAtAGlance": "This Supermixer instance at a glance.",
-    "theyCanTDoAnythingElse": "They can’t do anything else until they do. See <link>Users</link>.",
+    "theyCanTDoAnythingElse": "They can’t do anything else until they do. See <a>Users</a>.",
     "users": "Users",
     "disabled": "{{users}} disabled",
     "instanceAdmins": "Instance admins",
@@ -233,7 +233,7 @@
     "newAccountsCanTSignIn": "New accounts can't sign in until an instance admin approves them under Instance › Users.",
     "emailInstanceAdminsAboutNewAccounts": "Email instance admins about new accounts",
     "eachInstanceAdminWithAnEmail": "Each instance admin with an email address gets an email when someone signs up.",
-    "anyoneWhoSignsUpCanCreate": "Anyone who signs up can create organizations and start new Supabase stacks on this server. Set limits under <link>Instance › Resource limits</link> first.",
+    "anyoneWhoSignsUpCanCreate": "Anyone who signs up can create organizations and start new Supabase stacks on this server. Set limits under <a>Instance › Resource limits</a> first.",
     "newAccountsCanCreateAsMany": "New accounts can create as many projects as they like",
     "cancel": "Cancel",
     "save": "Save"

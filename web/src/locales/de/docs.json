@@ -42,7 +42,7 @@
     "other": "Sonstiges",
     "couldnTLoadTheApiDescription": "Die API-Beschreibung konnte nicht geladen werden ({{status}})",
     "apiEndpoints": "API-Endpunkte",
-    "theSupermixerAppUsesThisApi": "Die Supermixer-App nutzt diese API für alles, was sie tut. Sie können sie auch aus Ihren eigenen Skripten nutzen. Erstellen Sie unter <link>Konto › Zugriffstoken</link> ein Token und senden Sie es mit jeder Anfrage als <code>Authorization: Bearer sbp_…</code>. Pfade beginnen mit <code2>/api/v1</code2>, sofern ein Abschnitt nichts anderes sagt. Mit <span>public</span> markierte Endpunkte funktionieren ohne Anmeldung. Die anderen erfordern eine Anmeldung oder ein Token. Die API setzt rollenbasierte Zugriffskontrolle durch.",
+    "theSupermixerAppUsesThisApi": "Die Supermixer-App nutzt diese API für alles, was sie tut. Sie können sie auch aus Ihren eigenen Skripten nutzen. Erstellen Sie unter <a>Konto › Zugriffstoken</a> ein Token und senden Sie es mit jeder Anfrage als <code>Authorization: Bearer sbp_…</code>. Pfade beginnen mit <code2>/api/v1</code2>, sofern ein Abschnitt nichts anderes sagt. Mit <span>public</span> markierte Endpunkte funktionieren ohne Anmeldung. Die anderen erfordern eine Anmeldung oder ein Token. Die API setzt rollenbasierte Zugriffskontrolle durch.",
     "openapiDescription": "OpenAPI-Beschreibung",
     "searchEndpoints": "Endpunkte suchen",
     "of": "{{matching}} von {{tal}}",

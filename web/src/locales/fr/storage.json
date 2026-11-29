@@ -197,7 +197,7 @@
     "cancel": "Annuler",
     "save": "Enregistrer",
     "changeStorageSettings": "modifier les paramètres de Storage",
-    "savingRestartsStorageSoUploadsIn": "L’enregistrement redémarre Storage : les envois en cours peuvent échouer. Les clients S3 se connectent comme décrit dans <link>Connexion S3</link>."
+    "savingRestartsStorageSoUploadsIn": "L’enregistrement redémarre Storage : les envois en cours peuvent échouer. Les clients S3 se connectent comme décrit dans <a>Connexion S3</a>."
   },
   "storageApi": {
     "enterAName": "Saisissez un nom.",

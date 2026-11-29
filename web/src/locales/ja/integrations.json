@@ -95,7 +95,7 @@
     "description": "説明",
     "primaryKey": "主キー",
     "required": "必須",
-    "references": "<link>{{references}}</link> を参照",
+    "references": "<a>{{references}}</a> を参照",
     "everyTableAndViewInThe": "公開されたスキーマのすべてのテーブルとビューに REST エンドポイントがあります。各ユーザーが読み書きできる行は行レベルセキュリティで決まります。",
     "noTablesOrViewsAreExposed": "公開されているテーブルやビューはありません。",
     "isnTInTheDataApi2": "{{rpc}} は Data API にありません",
@@ -130,7 +130,7 @@
     "signedInUsers": "サインイン中のユーザー",
     "aSignedInUserSAccess": "サインイン中のユーザーのアクセストークンは、キーの代わりに Authorization ヘッダーに入れます。ポリシーは <code>auth.uid()</code> でユーザーを判別できます。",
     "serviceRoleKey": "service ロールのキー",
-    "theServiceRoleBypassesRowLevel": "service ロールは行レベルセキュリティを迂回します。キーはサーバーに置き、ブラウザやアプリには決して入れないでください。表示が許可されたメンバーは <link>プロジェクト設定 › API キー</link> で確認できます。"
+    "theServiceRoleBypassesRowLevel": "service ロールは行レベルセキュリティを迂回します。キーはサーバーに置き、ブラウザやアプリには決して入れないでください。表示が許可されたメンバーは <a>プロジェクト設定 › API キー</a> で確認できます。"
   },
   "integrationsGraphiql": {
     "pickACollectionOnTheLeft": "# 左のコレクションを選ぶか、クエリを書いてください。\n# ボタンまたは Ctrl/Cmd + Enter で実行します。\nquery {\n  __typename\n}",

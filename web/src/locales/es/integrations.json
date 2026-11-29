@@ -95,7 +95,7 @@
     "description": "Descripción",
     "primaryKey": "clave primaria",
     "required": "obligatorio",
-    "references": "Referencia a <link>{{references}}</link>",
+    "references": "Referencia a <a>{{references}}</a>",
     "everyTableAndViewInThe": "Cada tabla y vista del esquema expuesto obtiene endpoints REST. La seguridad a nivel de fila decide qué filas puede leer y cambiar cada usuario.",
     "noTablesOrViewsAreExposed": "No hay tablas ni vistas expuestas.",
     "isnTInTheDataApi2": "{{rpc}} no está en la Data API",
@@ -130,7 +130,7 @@
     "signedInUsers": "Usuarios con sesión",
     "aSignedInUserSAccess": "El token de acceso de un usuario con sesión va en el encabezado Authorization en lugar de la clave. Las políticas pueden saber quién es con <code>auth.uid()</code>.",
     "serviceRoleKey": "Clave del rol de servicio",
-    "theServiceRoleBypassesRowLevel": "El rol de servicio omite la seguridad a nivel de fila. Guarda su clave en servidores, nunca en un navegador ni en una app. Los miembros que pueden verla la encuentran en <link>Configuración del proyecto › Claves de API</link>."
+    "theServiceRoleBypassesRowLevel": "El rol de servicio omite la seguridad a nivel de fila. Guarda su clave en servidores, nunca en un navegador ni en una app. Los miembros que pueden verla la encuentran en <a>Configuración del proyecto › Claves de API</a>."
   },
   "integrationsGraphiql": {
     "pickACollectionOnTheLeft": "# Elige una colección a la izquierda o escribe una consulta.\n# Ejecútala con el botón o Ctrl/Cmd + Enter.\nquery {\n  __typename\n}",

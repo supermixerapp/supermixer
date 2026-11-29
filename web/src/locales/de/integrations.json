@@ -95,7 +95,7 @@
     "description": "Beschreibung",
     "primaryKey": "Primärschlüssel",
     "required": "erforderlich",
-    "references": "Verweist auf <link>{{references}}</link>",
+    "references": "Verweist auf <a>{{references}}</a>",
     "everyTableAndViewInThe": "Jede Tabelle und Ansicht im freigegebenen Schema erhält REST-Endpunkte. Row Level Security legt fest, welche Zeilen jeder Benutzer lesen und ändern kann.",
     "noTablesOrViewsAreExposed": "Keine Tabellen oder Ansichten freigegeben.",
     "isnTInTheDataApi2": "{{rpc}} ist nicht in der Data API",
@@ -130,7 +130,7 @@
     "signedInUsers": "Angemeldete Benutzer",
     "aSignedInUserSAccess": "Das Zugriffstoken eines angemeldeten Benutzers kommt statt des Schlüssels in den Authorization-Header. Richtlinien erkennen den Benutzer mit <code>auth.uid()</code>.",
     "serviceRoleKey": "Service-Role-Schlüssel",
-    "theServiceRoleBypassesRowLevel": "Die Service-Rolle umgeht Row Level Security. Bewahren Sie ihren Schlüssel auf Servern auf, nie in einem Browser oder einer App. Mitglieder, die ihn sehen dürfen, finden ihn unter <link>Projekteinstellungen › API-Schlüssel</link>."
+    "theServiceRoleBypassesRowLevel": "Die Service-Rolle umgeht Row Level Security. Bewahren Sie ihren Schlüssel auf Servern auf, nie in einem Browser oder einer App. Mitglieder, die ihn sehen dürfen, finden ihn unter <a>Projekteinstellungen › API-Schlüssel</a>."
   },
   "integrationsGraphiql": {
     "pickACollectionOnTheLeft": "# Wählen Sie links eine Sammlung oder schreiben Sie eine Abfrage.\n# Ausführen mit der Schaltfläche oder Strg/Cmd + Enter.\nquery {\n  __typename\n}",

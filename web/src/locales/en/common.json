@@ -43,7 +43,7 @@
     "onlyInstanceAdminsCanSeeThis": "Only instance admins can see this"
   },
   "appShell": {
-    "youAreSignedInWithThe": "<warningicon/>You are signed in with the default password.<link>Change it now</link>"
+    "youAreSignedInWithThe": "<warningicon/>You are signed in with the default password.<a>Change it now</a>"
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "The management plane for your self-hosted Supabase.",

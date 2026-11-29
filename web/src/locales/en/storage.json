@@ -188,7 +188,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "changeStorageSettings": "change Storage settings",
-    "savingRestartsStorageSoUploadsIn": "Saving restarts Storage, so uploads in progress may fail. S3 clients connect as described under <link>S3 Connection</link>."
+    "savingRestartsStorageSoUploadsIn": "Saving restarts Storage, so uploads in progress may fail. S3 clients connect as described under <a>S3 Connection</a>."
   },
   "storageApi": {
     "enterAName": "Enter a name.",

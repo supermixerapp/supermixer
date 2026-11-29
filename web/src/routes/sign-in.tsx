@@ -167,7 +167,7 @@ function SignInPage() {
       <div className="mt-8 flex flex-col gap-5 text-center text-sm text-foreground-lighter">
         {signUpOn ? (
           <p>
-            <Trans i18nKey="auth:signIn.donTHaveAnAccountCreate" components={{ link: <Link to="/sign-up" search={{ token: undefined }} className="text-link" /> }} />
+            <Trans i18nKey="auth:signIn.donTHaveAnAccountCreate" components={{ a: <Link to="/sign-up" search={{ token: undefined }} className="text-link" /> }} />
           </p>
         ) : (
           <p>{t('auth:signIn.noAccountYetAskYourSupermixer')}</p>

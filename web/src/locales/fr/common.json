@@ -43,7 +43,7 @@
     "onlyInstanceAdminsCanSeeThis": "Seuls les administrateurs de l’instance peuvent voir ceci"
   },
   "appShell": {
-    "youAreSignedInWithThe": "<warningicon/>Vous êtes connecté avec le mot de passe par défaut.<link>Le changer maintenant</link>"
+    "youAreSignedInWithThe": "<warningicon/>Vous êtes connecté avec le mot de passe par défaut.<a>Le changer maintenant</a>"
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "Le plan de gestion de votre Supabase auto-hébergé.",

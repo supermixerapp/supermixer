@@ -239,7 +239,7 @@ function ApiDocsPage() {
           size="large"
           description={
             <>
-              <Trans i18nKey="docs:docsApi.theSupermixerAppUsesThisApi" components={{ link: <Link
+              <Trans i18nKey="docs:docsApi.theSupermixerAppUsesThisApi" components={{ a: <Link
                 to="/account/access-tokens"
                 className="text-foreground underline underline-offset-2" />, code: <code className="text-xs" />, code2: <code className="text-xs" />, span: <span className={badgeVariants({ variant: 'success' })} /> }} />
             </>

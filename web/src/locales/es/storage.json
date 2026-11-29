@@ -197,7 +197,7 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "changeStorageSettings": "cambiar la configuración de Storage",
-    "savingRestartsStorageSoUploadsIn": "Al guardar se reinicia Storage, así que pueden fallar las subidas en curso. Los clientes S3 se conectan como se describe en <link>Conexión S3</link>."
+    "savingRestartsStorageSoUploadsIn": "Al guardar se reinicia Storage, así que pueden fallar las subidas en curso. Los clientes S3 se conectan como se describe en <a>Conexión S3</a>."
   },
   "storageApi": {
     "enterAName": "Introduce un nombre.",

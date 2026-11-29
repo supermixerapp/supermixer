@@ -211,7 +211,7 @@ function StorageSettingsForm({
         </Card>
       </SettingsSection>
       <p className="text-sm text-foreground-lighter">
-        <Trans i18nKey="storage:storageSettings.savingRestartsStorageSoUploadsIn" components={{ link: <Link to="/project/$ref/storage/s3" params={{ ref: project.ref }} className="text-link" /> }} />
+        <Trans i18nKey="storage:storageSettings.savingRestartsStorageSoUploadsIn" components={{ a: <Link to="/project/$ref/storage/s3" params={{ ref: project.ref }} className="text-link" /> }} />
       </p>
     </>
   )

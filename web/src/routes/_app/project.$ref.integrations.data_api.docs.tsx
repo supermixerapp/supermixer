@@ -166,7 +166,7 @@ function DataApiDocsPage() {
                       {c.description}
                       {c.references && (
                         <span className="block text-xs text-foreground-lighter">
-                          <Trans i18nKey="integrations:integrationsDataApiDocs.references" values={{ references: c.references }} components={{ link: <Link to="." search={{ resource: c.references.split('.')[0] }} className="font-mono text-foreground-light underline-offset-2 hover:underline" /> }} />
+                          <Trans i18nKey="integrations:integrationsDataApiDocs.references" values={{ references: c.references }} components={{ a: <Link to="." search={{ resource: c.references.split('.')[0] }} className="font-mono text-foreground-light underline-offset-2 hover:underline" /> }} />
                         </span>
                       )}
                       {!c.description && !c.references && '—'}
@@ -442,7 +442,7 @@ function Authentication({ client, lang }: { client: Client; lang: Lang }) {
         }
       >
         <p className="text-sm text-foreground-light">
-          <Trans i18nKey="integrations:integrationsDataApiDocs.theServiceRoleBypassesRowLevel" components={{ link: <Link to="/project/$ref/settings/api-keys" from="/project/$ref" className="text-foreground underline-offset-2 hover:underline" /> }} />
+          <Trans i18nKey="integrations:integrationsDataApiDocs.theServiceRoleBypassesRowLevel" components={{ a: <Link to="/project/$ref/settings/api-keys" from="/project/$ref" className="text-foreground underline-offset-2 hover:underline" /> }} />
         </p>
       </Section>
     </Page>

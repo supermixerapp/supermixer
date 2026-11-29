@@ -188,7 +188,7 @@
     "cancel": "Abbrechen",
     "save": "Speichern",
     "changeStorageSettings": "Storage-Einstellungen zu ändern",
-    "savingRestartsStorageSoUploadsIn": "Speichern startet Storage neu, daher können laufende Uploads fehlschlagen. S3-Clients verbinden sich wie unter <link>S3-Verbindung</link> beschrieben."
+    "savingRestartsStorageSoUploadsIn": "Speichern startet Storage neu, daher können laufende Uploads fehlschlagen. S3-Clients verbinden sich wie unter <a>S3-Verbindung</a> beschrieben."
   },
   "storageApi": {
     "enterAName": "Geben Sie einen Namen ein.",

@@ -28,8 +28,8 @@
     "joinAChannelToSeeMessages": "Treten Sie einem Kanal bei, um hier Nachrichten zu sehen",
     "messages_one": "{{count}} Nachricht",
     "messages_other": "{{count}} Nachrichten",
-    "schemaNotPublished": "Keine Tabelle in {{schema}} ist in der Publikation supabase_realtime, daher kommen keine Änderungen an. Fügen Sie sie unter <link>Datenbank › Publikationen</link> hinzu.",
-    "tableNotPublished": "{{schema}}.{{table}} ist nicht in der Publikation supabase_realtime, daher kommen keine Änderungen an. Fügen Sie sie unter <link>Datenbank › Publikationen</link> hinzu."
+    "schemaNotPublished": "Keine Tabelle in {{schema}} ist in der Publikation supabase_realtime, daher kommen keine Änderungen an. Fügen Sie sie unter <a>Datenbank › Publikationen</a> hinzu.",
+    "tableNotPublished": "{{schema}}.{{table}} ist nicht in der Publikation supabase_realtime, daher kommen keine Änderungen an. Fügen Sie sie unter <a>Datenbank › Publikationen</a> hinzu."
   },
   "realtimePolicies": {
     "policiesOnRealtimeMessagesDecideWho": "Richtlinien auf realtime.messages legen fest, wer Broadcast- und Presence-Nachrichten in privaten Kanälen empfangen und senden darf. Öffentliche Kanäle und Postgres Changes nutzen sie nicht."

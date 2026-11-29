@@ -28,8 +28,8 @@
     "joinAChannelToSeeMessages": "Rejoignez un canal pour voir les messages ici",
     "messages_one": "{{count}} message",
     "messages_other": "{{count}} messages",
-    "schemaNotPublished": "Aucune table de {{schema}} n’est dans la publication supabase_realtime : aucune modification n’arrivera. Ajoutez-les dans <link>Base de données › Publications</link>.",
-    "tableNotPublished": "{{schema}}.{{table}} n’est pas dans la publication supabase_realtime : aucune modification n’arrivera. Ajoutez-la dans <link>Base de données › Publications</link>.",
+    "schemaNotPublished": "Aucune table de {{schema}} n’est dans la publication supabase_realtime : aucune modification n’arrivera. Ajoutez-les dans <a>Base de données › Publications</a>.",
+    "tableNotPublished": "{{schema}}.{{table}} n’est pas dans la publication supabase_realtime : aucune modification n’arrivera. Ajoutez-la dans <a>Base de données › Publications</a>.",
     "messages_many": "{{count}} messages"
   },
   "realtimePolicies": {

@@ -30,7 +30,7 @@
     "sentATestEmailTo": "Se envió un correo de prueba a {{sentTo}}",
     "overview": "Resumen",
     "thisSupermixerInstanceAtAGlance": "Esta instancia de Supermixer de un vistazo.",
-    "theyCanTDoAnythingElse": "No pueden hacer nada más hasta que lo hagan. Consulta <link>Usuarios</link>.",
+    "theyCanTDoAnythingElse": "No pueden hacer nada más hasta que lo hagan. Consulta <a>Usuarios</a>.",
     "users": "Usuarios",
     "disabled": "{{users}} desactivados",
     "instanceAdmins": "Administradores de la instancia",
@@ -239,7 +239,7 @@
     "newAccountsCanTSignIn": "Las cuentas nuevas no pueden iniciar sesión hasta que un administrador de la instancia las apruebe en Instancia › Usuarios.",
     "emailInstanceAdminsAboutNewAccounts": "Avisar por correo a los administradores de la instancia de las cuentas nuevas",
     "eachInstanceAdminWithAnEmail": "Cada administrador de la instancia con correo recibe un mensaje cuando alguien se registra.",
-    "anyoneWhoSignsUpCanCreate": "Cualquiera que se registre puede crear organizaciones e iniciar nuevos stacks de Supabase en este servidor. Define antes los límites en <link>Instancia › Límites de recursos</link>.",
+    "anyoneWhoSignsUpCanCreate": "Cualquiera que se registre puede crear organizaciones e iniciar nuevos stacks de Supabase en este servidor. Define antes los límites en <a>Instancia › Límites de recursos</a>.",
     "newAccountsCanCreateAsMany": "Las cuentas nuevas pueden crear tantos proyectos como quieran",
     "cancel": "Cancelar",
     "save": "Guardar"

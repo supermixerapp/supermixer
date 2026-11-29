@@ -60,7 +60,7 @@ function SingleSignOn({ org }: { org: Schemas['Organization'] }) {
             {status}
           </p>
           <p className="text-sm text-foreground-lighter">
-            <Trans i18nKey="org:security.chooseASignInProviderRequire" components={{ link: <Link to="/org/$slug/sso" params={{ slug: org.slug }} className="text-link" /> }} />
+            <Trans i18nKey="org:security.chooseASignInProviderRequire" components={{ a: <Link to="/org/$slug/sso" params={{ slug: org.slug }} className="text-link" /> }} />
           </p>
         </CardContent>
       </Card>
@@ -110,7 +110,7 @@ function OrgSecurity({ org }: { org: Schemas['Organization'] }) {
           ) : (
             needOwn && (
               <p className="text-xs text-foreground-lighter">
-                <Trans i18nKey="org:security.turnOnTwoFactorSignIn" components={{ link: <Link to="/account/security" className="text-link" /> }} />
+                <Trans i18nKey="org:security.turnOnTwoFactorSignIn" components={{ a: <Link to="/account/security" className="text-link" /> }} />
               </p>
             )
           )}

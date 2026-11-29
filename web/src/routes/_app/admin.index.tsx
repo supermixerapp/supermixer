@@ -47,7 +47,7 @@ function OverviewPage() {
         <>
           {o.password_change_required > 0 && (
             <Alert variant="warning" title={t('admin:admin.stillToChooseANewPassword', { count: o.password_change_required })}>
-              <Trans i18nKey="admin:admin.theyCanTDoAnythingElse" components={{ link: <Link to="/admin/users" className="text-link" /> }} />
+              <Trans i18nKey="admin:admin.theyCanTDoAnythingElse" components={{ a: <Link to="/admin/users" className="text-link" /> }} />
             </Alert>
           )}
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">

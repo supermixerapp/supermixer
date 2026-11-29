@@ -151,11 +151,11 @@ function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNav
   return (
     <div className="flex flex-col gap-4 text-sm text-foreground-light">
       <p>{t('project:connectSheet.psqlIsPostgresSOwnCommand')}</p>
-      {paused && <p><Trans i18nKey="project:connectSheet.thisProjectIsPausedStartIt" components={{ link: link('/project/$ref/settings/infrastructure', t('project:connectSheet.settingsInfrastructure')) }} /></p>}
+      {paused && <p><Trans i18nKey="project:connectSheet.thisProjectIsPausedStartIt" components={{ a: link('/project/$ref/settings/infrastructure', t('project:connectSheet.settingsInfrastructure')) }} /></p>}
       <ol className="flex list-decimal flex-col gap-5 pl-5 marker:text-foreground-lighter">
         <li className={step}>
           <p>
-            <Trans i18nKey="project:connectSheet.makeYourLoginInCreateA" components={{ span: <span className={lead} />, link: link('/project/$ref/database/roles', t('project:connectSheet.databaseRoles')), span2: <span className={lead} /> }} />
+            <Trans i18nKey="project:connectSheet.makeYourLoginInCreateA" components={{ span: <span className={lead} />, a: link('/project/$ref/database/roles', t('project:connectSheet.databaseRoles')), span2: <span className={lead} /> }} />
           </p>
           <FormField label={t('project:connectSheet.yourLoginSName')} htmlFor="psql-login" description={t('project:connectSheet.typeItHereAndTheCommands')}>
             <Input id="psql-login" value={name} onChange={(e) => setName(e.target.value)} placeholder="my_login" autoComplete="off" spellCheck={false} />
@@ -163,7 +163,7 @@ function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNav
         </li>
         <li className={step}>
           <p>
-            <Trans i18nKey="project:connectSheet.letItReadYourTablesA" components={{ span: <span className={lead} />, link: link('/project/$ref/sql', t('project:connectSheet.sqlEditor')) }} />
+            <Trans i18nKey="project:connectSheet.letItReadYourTablesA" components={{ span: <span className={lead} />, a: link('/project/$ref/sql', t('project:connectSheet.sqlEditor')) }} />
           </p>
           <CodeBlock code={`grant usage on schema public to ${sqlName};\ngrant select on all tables in schema public to ${sqlName};`} />
         </li>

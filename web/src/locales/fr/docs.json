@@ -42,7 +42,7 @@
     "other": "Autres",
     "couldnTLoadTheApiDescription": "Impossible de charger la description de l’API ({{status}})",
     "apiEndpoints": "Points de terminaison de l’API",
-    "theSupermixerAppUsesThisApi": "L’application Supermixer utilise cette API pour tout ce qu’elle fait. Vous pouvez aussi l’utiliser depuis vos propres scripts. Créez un jeton dans <link>Compte › Jetons d’accès</link> et envoyez-le avec chaque requête sous la forme <code>Authorization: Bearer sbp_…</code>. Les chemins commencent par <code2>/api/v1</code2>, sauf mention contraire dans une section. Les points de terminaison marqués <span>public</span> fonctionnent sans connexion. Les autres exigent d’être connecté ou d’utiliser un jeton. L’API applique un contrôle d’accès par rôles.",
+    "theSupermixerAppUsesThisApi": "L’application Supermixer utilise cette API pour tout ce qu’elle fait. Vous pouvez aussi l’utiliser depuis vos propres scripts. Créez un jeton dans <a>Compte › Jetons d’accès</a> et envoyez-le avec chaque requête sous la forme <code>Authorization: Bearer sbp_…</code>. Les chemins commencent par <code2>/api/v1</code2>, sauf mention contraire dans une section. Les points de terminaison marqués <span>public</span> fonctionnent sans connexion. Les autres exigent d’être connecté ou d’utiliser un jeton. L’API applique un contrôle d’accès par rôles.",
     "openapiDescription": "Description OpenAPI",
     "searchEndpoints": "Rechercher des points de terminaison",
     "of": "{{matching}} sur {{tal}}",

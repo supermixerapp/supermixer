@@ -51,7 +51,7 @@ function Heading({ title, subtitle }: { title: string; subtitle: React.ReactNode
 function BackToSignIn() {
   return (
     <p className="mt-8 text-center text-sm text-foreground-lighter">
-      <Trans i18nKey="auth:signUp.alreadyHaveAnAccountSignIn" components={{ link: <Link to="/sign-in" search={{ redirect: undefined }} className="text-link" /> }} />
+      <Trans i18nKey="auth:signUp.alreadyHaveAnAccountSignIn" components={{ a: <Link to="/sign-in" search={{ redirect: undefined }} className="text-link" /> }} />
     </p>
   )
 }

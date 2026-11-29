@@ -179,7 +179,7 @@
     "cancel": "キャンセル",
     "save": "保存",
     "changeStorageSettings": "Storage の設定を変更する",
-    "savingRestartsStorageSoUploadsIn": "保存すると Storage が再起動するため、進行中のアップロードが失敗することがあります。S3 クライアントの接続方法は <link>S3 接続</link> を参照してください。"
+    "savingRestartsStorageSoUploadsIn": "保存すると Storage が再起動するため、進行中のアップロードが失敗することがあります。S3 クライアントの接続方法は <a>S3 接続</a> を参照してください。"
   },
   "storageApi": {
     "enterAName": "名前を入力してください。",

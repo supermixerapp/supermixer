@@ -22,7 +22,7 @@
     "sentATestEmailTo": "{{sentTo}} にテストメールを送信しました",
     "overview": "概要",
     "thisSupermixerInstanceAtAGlance": "この Supermixer インスタンスの概要。",
-    "theyCanTDoAnythingElse": "設定するまで、ほかの操作はできません。<link>ユーザー</link>を参照してください。",
+    "theyCanTDoAnythingElse": "設定するまで、ほかの操作はできません。<a>ユーザー</a>を参照してください。",
     "users": "ユーザー",
     "disabled": "{{users}} 人が無効",
     "instanceAdmins": "インスタンス管理者",
@@ -227,7 +227,7 @@
     "newAccountsCanTSignIn": "新しいアカウントは、インスタンス管理者が インスタンス › ユーザー で承認するまでサインインできません。",
     "emailInstanceAdminsAboutNewAccounts": "新しいアカウントについてインスタンス管理者にメールする",
     "eachInstanceAdminWithAnEmail": "メールアドレスのあるインスタンス管理者全員に、誰かがサインアップするとメールが届きます。",
-    "anyoneWhoSignsUpCanCreate": "サインアップした人は誰でも、組織を作成してこのサーバーに新しい Supabase スタックを起動できます。先に <link>インスタンス › リソース上限</link> で上限を設定してください。",
+    "anyoneWhoSignsUpCanCreate": "サインアップした人は誰でも、組織を作成してこのサーバーに新しい Supabase スタックを起動できます。先に <a>インスタンス › リソース上限</a> で上限を設定してください。",
     "newAccountsCanCreateAsMany": "新しいアカウントはプロジェクトをいくつでも作成できます",
     "cancel": "キャンセル",
     "save": "保存"

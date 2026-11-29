@@ -157,7 +157,7 @@ function SignUpForm({ saved }: { saved: Schemas['SignUpSettings'] }) {
                 variant="warning"
                 title={t('admin:adminSignUp.newAccountsCanCreateAsMany')}
               >
-                <Trans i18nKey="admin:adminSignUp.anyoneWhoSignsUpCanCreate" components={{ link: <Link to="/admin/limits" className="text-link" /> }} />
+                <Trans i18nKey="admin:adminSignUp.anyoneWhoSignsUpCanCreate" components={{ a: <Link to="/admin/limits" className="text-link" /> }} />
               </Alert>
             )}
             {save.error && <Alert variant="destructive" title={save.error.message} />}

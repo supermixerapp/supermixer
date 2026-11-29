@@ -95,3 +95,16 @@ test('no key is both plain text and a plural (t() without count would miss it)',
     for (const key of Object.keys(keys)) if (keys[`${key}_one`] !== undefined || keys[`${key}_other`] !== undefined) clashes.push(`${ns}:${key}`)
   expect(clashes).toEqual([])
 })
+
+// react-i18next parses the text as HTML: a tag named like an empty HTML
+// element (<link>, <img>, <br>…) gets no content, so <link>text</link>
+// renders an empty link followed by the text. Name such tags otherwise (<a>).
+test('no <tag>text</tag> uses an empty HTML element name', () => {
+  const VOID = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']
+  const bad: string[] = []
+  for (const lng of LANGUAGES.map((l) => l.code))
+    for (const [ns, tree] of Object.entries(catalogs(lng)))
+      for (const [key, text] of Object.entries(flatten(tree)))
+        for (const m of text.matchAll(/<([\w-]+)>/g)) if (VOID.includes(m[1]!)) bad.push(`${lng}/${ns}:${key} <${m[1]}>`)
+  expect(bad).toEqual([])
+})

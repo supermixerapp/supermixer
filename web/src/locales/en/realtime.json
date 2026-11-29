@@ -28,8 +28,8 @@
     "joinAChannelToSeeMessages": "Join a channel to see messages here",
     "messages_one": "{{count}} message",
     "messages_other": "{{count}} messages",
-    "schemaNotPublished": "No tables in {{schema}} are in the supabase_realtime publication, so no changes will arrive. Add them under <link>Database › Publications</link>.",
-    "tableNotPublished": "{{schema}}.{{table}} isn't in the supabase_realtime publication, so no changes will arrive. Add it under <link>Database › Publications</link>."
+    "schemaNotPublished": "No tables in {{schema}} are in the supabase_realtime publication, so no changes will arrive. Add them under <a>Database › Publications</a>.",
+    "tableNotPublished": "{{schema}}.{{table}} isn't in the supabase_realtime publication, so no changes will arrive. Add it under <a>Database › Publications</a>."
   },
   "realtimePolicies": {
     "policiesOnRealtimeMessagesDecideWho": "Policies on realtime.messages decide who can receive and send Broadcast and Presence messages on private channels. Public channels and Postgres Changes don't use them."

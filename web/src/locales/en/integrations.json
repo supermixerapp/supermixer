@@ -95,7 +95,7 @@
     "description": "Description",
     "primaryKey": "primary key",
     "required": "required",
-    "references": "References <link>{{references}}</link>",
+    "references": "References <a>{{references}}</a>",
     "everyTableAndViewInThe": "Every table and view in the exposed schema gets REST endpoints. Row Level Security decides which rows each user can read and change.",
     "noTablesOrViewsAreExposed": "No tables or views are exposed.",
     "isnTInTheDataApi2": "{{rpc}} isn't in the Data API",
@@ -130,7 +130,7 @@
     "signedInUsers": "Signed-in users",
     "aSignedInUserSAccess": "A signed-in user's access token goes in the Authorization header instead of the key. Policies can read who they are with <code>auth.uid()</code>.",
     "serviceRoleKey": "Service role key",
-    "theServiceRoleBypassesRowLevel": "The service role bypasses Row Level Security. Keep its key on servers, never in a browser or app. Members who may see it find it in <link>Project Settings › API Keys</link>."
+    "theServiceRoleBypassesRowLevel": "The service role bypasses Row Level Security. Keep its key on servers, never in a browser or app. Members who may see it find it in <a>Project Settings › API Keys</a>."
   },
   "integrationsGraphiql": {
     "pickACollectionOnTheLeft": "# Pick a collection on the left, or write a query.\n# Run it with the button or Ctrl/Cmd + Enter.\nquery {\n  __typename\n}",

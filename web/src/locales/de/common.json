@@ -43,7 +43,7 @@
     "onlyInstanceAdminsCanSeeThis": "Nur Instanz-Admins können dies sehen"
   },
   "appShell": {
-    "youAreSignedInWithThe": "<warningicon/>Sie sind mit dem Standardpasswort angemeldet.<link>Jetzt ändern</link>"
+    "youAreSignedInWithThe": "<warningicon/>Sie sind mit dem Standardpasswort angemeldet.<a>Jetzt ändern</a>"
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "Die Verwaltungsebene für Ihr selbst gehostetes Supabase.",

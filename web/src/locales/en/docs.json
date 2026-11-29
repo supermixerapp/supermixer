@@ -42,7 +42,7 @@
     "other": "Other",
     "couldnTLoadTheApiDescription": "Couldn't load the API description ({{status}})",
     "apiEndpoints": "API endpoints",
-    "theSupermixerAppUsesThisApi": "The Supermixer app uses this API for everything it does. You can use it from your own scripts too. Create a token under <link>Account › Access Tokens</link> and send it with each request as <code>Authorization: Bearer sbp_…</code>. Paths start with <code2>/api/v1</code2>, unless a section says otherwise. Endpoints marked <span>public</span> work without signing in. The others need you to be signed in or to use a token. The API enforces role-based access control.",
+    "theSupermixerAppUsesThisApi": "The Supermixer app uses this API for everything it does. You can use it from your own scripts too. Create a token under <a>Account › Access Tokens</a> and send it with each request as <code>Authorization: Bearer sbp_…</code>. Paths start with <code2>/api/v1</code2>, unless a section says otherwise. Endpoints marked <span>public</span> work without signing in. The others need you to be signed in or to use a token. The API enforces role-based access control.",
     "openapiDescription": "OpenAPI description",
     "searchEndpoints": "Search endpoints",
     "of": "{{matching}} of {{tal}}",

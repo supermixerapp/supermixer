@@ -100,7 +100,7 @@ function NewProjectPage() {
               variant="warning"
               title={t('org:new.hasReachedItsLimitOf', { name: org.name, count: limit })}
             >
-              <Trans i18nKey="org:new.removeAProjectFirstOrRaise" components={{ link: <Link to="/org/$slug/general" params={{ slug: org.slug }} className="text-link" /> }} />
+              <Trans i18nKey="org:new.removeAProjectFirstOrRaise" components={{ a: <Link to="/org/$slug/general" params={{ slug: org.slug }} className="text-link" /> }} />
             </Alert>
           ) : (
             <div className="flex flex-col gap-6">

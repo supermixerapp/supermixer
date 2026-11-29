@@ -156,7 +156,7 @@ function SignUp({ token, email }: { token: string; email: string }) {
         {t('auth:join.createAccountAndJoin')}
       </Button>
       <p className="text-center text-sm text-foreground-lighter">
-        <Trans i18nKey="auth:join.alreadyHaveAnAccountSignIn" components={{ link: <Link to="/sign-in" search={{ redirect: `/join?token=${encodeURIComponent(token)}` }} className="text-link" /> }} />
+        <Trans i18nKey="auth:join.alreadyHaveAnAccountSignIn" components={{ a: <Link to="/sign-in" search={{ redirect: `/join?token=${encodeURIComponent(token)}` }} className="text-link" /> }} />
       </p>
     </form>
   )

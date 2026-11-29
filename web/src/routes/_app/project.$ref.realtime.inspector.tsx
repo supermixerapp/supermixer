@@ -147,7 +147,7 @@ function InspectorPage() {
             <Trans
               i18nKey={table === '*' ? 'realtime:realtimeInspector.schemaNotPublished' : 'realtime:realtimeInspector.tableNotPublished'}
               values={{ schema, table }}
-              components={{ link: <Link to="/project/$ref/database/publications" params={{ ref }} className="text-foreground underline-offset-2 hover:underline" /> }}
+              components={{ a: <Link to="/project/$ref/database/publications" params={{ ref }} className="text-foreground underline-offset-2 hover:underline" /> }}
             />
           </p>
         )}

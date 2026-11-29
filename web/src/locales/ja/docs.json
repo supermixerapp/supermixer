@@ -42,7 +42,7 @@
     "other": "その他",
     "couldnTLoadTheApiDescription": "API の説明を読み込めませんでした（{{status}}）",
     "apiEndpoints": "API エンドポイント",
-    "theSupermixerAppUsesThisApi": "Supermixer のアプリは、すべての操作にこの API を使っています。自分のスクリプトからも使えます。<link>アカウント › アクセストークン</link>でトークンを作成し、各リクエストに <code>Authorization: Bearer sbp_…</code> として付けてください。パスは、セクションに別の記載がない限り <code2>/api/v1</code2> で始まります。<span>public</span> と記載されたエンドポイントはサインインなしで使えます。それ以外はサインインかトークンが必要です。API はロールベースのアクセス制御を適用します。",
+    "theSupermixerAppUsesThisApi": "Supermixer のアプリは、すべての操作にこの API を使っています。自分のスクリプトからも使えます。<a>アカウント › アクセストークン</a>でトークンを作成し、各リクエストに <code>Authorization: Bearer sbp_…</code> として付けてください。パスは、セクションに別の記載がない限り <code2>/api/v1</code2> で始まります。<span>public</span> と記載されたエンドポイントはサインインなしで使えます。それ以外はサインインかトークンが必要です。API はロールベースのアクセス制御を適用します。",
     "openapiDescription": "OpenAPI の説明",
     "searchEndpoints": "エンドポイントを検索",
     "of": "{{tal}} 件中 {{matching}} 件",

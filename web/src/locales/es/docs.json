@@ -42,7 +42,7 @@
     "other": "Otros",
     "couldnTLoadTheApiDescription": "No se pudo cargar la descripción de la API ({{status}})",
     "apiEndpoints": "Endpoints de la API",
-    "theSupermixerAppUsesThisApi": "La app de Supermixer usa esta API para todo lo que hace. También puedes usarla desde tus propios scripts. Crea un token en <link>Cuenta › Tokens de acceso</link> y envíalo con cada solicitud como <code>Authorization: Bearer sbp_…</code>. Las rutas empiezan por <code2>/api/v1</code2>, salvo que una sección diga otra cosa. Los endpoints marcados como <span>public</span> funcionan sin iniciar sesión. Los demás requieren haber iniciado sesión o usar un token. La API aplica control de acceso basado en roles.",
+    "theSupermixerAppUsesThisApi": "La app de Supermixer usa esta API para todo lo que hace. También puedes usarla desde tus propios scripts. Crea un token en <a>Cuenta › Tokens de acceso</a> y envíalo con cada solicitud como <code>Authorization: Bearer sbp_…</code>. Las rutas empiezan por <code2>/api/v1</code2>, salvo que una sección diga otra cosa. Los endpoints marcados como <span>public</span> funcionan sin iniciar sesión. Los demás requieren haber iniciado sesión o usar un token. La API aplica control de acceso basado en roles.",
     "openapiDescription": "Descripción OpenAPI",
     "searchEndpoints": "Buscar endpoints",
     "of": "{{matching}} de {{tal}}",

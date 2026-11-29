@@ -27,8 +27,8 @@
     "waitingForMessages": "メッセージを待っています…",
     "joinAChannelToSeeMessages": "チャンネルに参加すると、ここにメッセージが表示されます",
     "messages_other": "{{count}} 件のメッセージ",
-    "schemaNotPublished": "{{schema}} のテーブルはどれも supabase_realtime パブリケーションに含まれていないため、変更は届きません。<link>データベース › パブリケーション</link>で追加してください。",
-    "tableNotPublished": "{{schema}}.{{table}} は supabase_realtime パブリケーションに含まれていないため、変更は届きません。<link>データベース › パブリケーション</link>で追加してください。"
+    "schemaNotPublished": "{{schema}} のテーブルはどれも supabase_realtime パブリケーションに含まれていないため、変更は届きません。<a>データベース › パブリケーション</a>で追加してください。",
+    "tableNotPublished": "{{schema}}.{{table}} は supabase_realtime パブリケーションに含まれていないため、変更は届きません。<a>データベース › パブリケーション</a>で追加してください。"
   },
   "realtimePolicies": {
     "policiesOnRealtimeMessagesDecideWho": "realtime.messages のポリシーで、プライベートチャンネルで Broadcast と Presence のメッセージを送受信できる人が決まります。パブリックチャンネルと Postgres Changes はこれを使いません。"

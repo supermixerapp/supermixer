@@ -95,7 +95,7 @@
     "description": "Description",
     "primaryKey": "clé primaire",
     "required": "obligatoire",
-    "references": "Référence <link>{{references}}</link>",
+    "references": "Référence <a>{{references}}</a>",
     "everyTableAndViewInThe": "Chaque table et vue du schéma exposé obtient des points de terminaison REST. La sécurité au niveau des lignes décide quelles lignes chaque utilisateur peut lire et modifier.",
     "noTablesOrViewsAreExposed": "Aucune table ni vue n’est exposée.",
     "isnTInTheDataApi2": "{{rpc}} n’est pas dans la Data API",
@@ -130,7 +130,7 @@
     "signedInUsers": "Utilisateurs connectés",
     "aSignedInUserSAccess": "Le jeton d’accès d’un utilisateur connecté va dans l’en-tête Authorization à la place de la clé. Les politiques peuvent savoir de qui il s’agit avec <code>auth.uid()</code>.",
     "serviceRoleKey": "Clé service role",
-    "theServiceRoleBypassesRowLevel": "Le rôle service contourne la sécurité au niveau des lignes. Gardez sa clé sur des serveurs, jamais dans un navigateur ou une application. Les membres autorisés à la voir la trouvent dans <link>Paramètres du projet › Clés d’API</link>."
+    "theServiceRoleBypassesRowLevel": "Le rôle service contourne la sécurité au niveau des lignes. Gardez sa clé sur des serveurs, jamais dans un navigateur ou une application. Les membres autorisés à la voir la trouvent dans <a>Paramètres du projet › Clés d’API</a>."
   },
   "integrationsGraphiql": {
     "pickACollectionOnTheLeft": "# Choisissez une collection à gauche, ou écrivez une requête.\n# Exécutez-la avec le bouton ou Ctrl/Cmd + Entrée.\nquery {\n  __typename\n}",

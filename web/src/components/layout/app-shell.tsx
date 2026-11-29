@@ -32,7 +32,7 @@ function DefaultPasswordBanner() {
       role="alert"
       className="flex shrink-0 items-center justify-center gap-2 border-b border-warning-500 bg-warning-200 px-4 py-1.5 text-xs text-foreground"
     >
-      <Trans i18nKey="common:appShell.youAreSignedInWithThe" components={{ warningicon: <WarningIcon size={14} className="text-warning-600" />, link: <Link to="/account/me" hash="password" className="text-link" /> }} />
+      <Trans i18nKey="common:appShell.youAreSignedInWithThe" components={{ warningicon: <WarningIcon size={14} className="text-warning-600" />, a: <Link to="/account/me" hash="password" className="text-link" /> }} />
     </div>
   )
 }

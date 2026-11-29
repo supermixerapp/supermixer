@@ -95,7 +95,7 @@ function OrgGeneral({ org }: { org: Schemas['Organization'] }) {
 
         <SettingsSection title={t('org:general.security')}>
           <Alert title={t('org:general.twoFactorSignInAndSingle')}>
-            <Trans i18nKey="org:general.requireThemForMembersUnderOrganization" components={{ link: <Link to="/org/$slug/security" params={{ slug }} className="text-link" />, link2: <Link to="/org/$slug/sso" params={{ slug }} className="text-link" /> }} />
+            <Trans i18nKey="org:general.requireThemForMembersUnderOrganization" components={{ a: <Link to="/org/$slug/security" params={{ slug }} className="text-link" />, link2: <Link to="/org/$slug/sso" params={{ slug }} className="text-link" /> }} />
           </Alert>
         </SettingsSection>
 
