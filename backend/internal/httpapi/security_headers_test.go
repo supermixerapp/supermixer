@@ -12,7 +12,7 @@ func TestSecurityHeaders(t *testing.T) {
 	h := serverWith(t, func(*config.Config) {})
 	want := map[string]string{
 		"X-Frame-Options":         "DENY",
-		"Content-Security-Policy": "frame-ancestors 'none'",
+		"Content-Security-Policy": "", // the reverse proxy's job
 		"X-Content-Type-Options":  "nosniff",
 		"Referrer-Policy":         "strict-origin-when-cross-origin",
 	}

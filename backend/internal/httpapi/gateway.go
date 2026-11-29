@@ -240,9 +240,8 @@ func (h *handlers) gateway() http.Handler {
 		}
 		r.Body = http.MaxBytesReader(w, r.Body, 1<<30)
 
-		// The proxy adds the stack's headers to these rather than replacing
-		// them; ModifyResponse sets the gateway's own.
-		w.Header().Del("Content-Security-Policy")
+		// The proxy adds the stack's headers to this rather than replacing
+		// it; ModifyResponse sets the gateway's own.
 		w.Header().Del("X-Content-Type-Options")
 		rec := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
 		proxy.ServeHTTP(rec, r.WithContext(ctx))
