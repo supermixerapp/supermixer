@@ -1237,6 +1237,13 @@ paths:
               required: [name]
               properties:
                 name: { type: string, maxLength: 64 }
+                database_password:
+                  type: string
+                  minLength: 12
+                  maxLength: 128
+                  description: |
+                    The postgres login's password: printable ASCII (spaces too). Left out, Supermixer
+                    generates one; see it later with POST /projects/{ref}/database-password.
       responses:
         "202":
           description: Created; the stack is starting.
@@ -2084,6 +2091,55 @@ paths:
                   username: { type: string }
                   password: { type: string }
         default: { $ref: "#/components/responses/Error" }
+  /projects/{ref}/database-password:
+    parameters:
+      - { $ref: "#/components/parameters/Ref" }
+    post:
+      operationId: revealDatabasePassword
+      tags: [Projects]
+      summary: The user and password Supermixer connects to the project's database with
+      description: |
+        For a created stack, the postgres login (through the pooler, postgres.<ref>). Needs the same
+        access as revealing secret API keys, and is recorded in the audit log.
+      responses:
+        "200":
+          description: The login.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user, password]
+                properties:
+                  user: { type: string }
+                  password: { type: string }
+        default: { $ref: "#/components/responses/Error" }
+    put:
+      operationId: resetDatabasePassword
+      tags: [Projects]
+      summary: Change a created stack's database password
+      description: |
+        Sets a new password for the postgres login, in the stack's .env and Supermixer's copy, then (if
+        the stack runs) recreates the services that sign in with it. The old password stops working at
+        once. Runs in the background. Stacks Supermixer connects to change it where they run (409).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  minLength: 12
+                  maxLength: 128
+                  description: Printable ASCII (spaces too). Left out, Supermixer generates one.
+      responses:
+        "202":
+          description: Started.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StackDetail" }
+        default: { $ref: "#/components/responses/Error" }
   /projects/{ref}/advisors/lints:
     parameters:
       - { $ref: "#/components/parameters/Ref" }
@@ -2501,7 +2557,7 @@ components:
       enum: [provisioning, running, paused, failed, deleting]
     StackOperation:
       type: string
-      enum: [starting, stopping, restarting, deleting, updating, backing_up, restoring, upgrading, rotating_keys]
+      enum: [starting, stopping, restarting, deleting, updating, backing_up, restoring, upgrading, rotating_keys, changing_database_password]
     Stack:
       type: object
       required: [status, error, template, studio, logs, tls]

@@ -416,6 +416,7 @@
     "host": "Host",
     "database": "Database",
     "user": "User",
+    "password": "Password",
     "sslMode": "SSL mode",
     "server": "Server",
     "postgresVersion": "Postgres version",

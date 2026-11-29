@@ -32,7 +32,9 @@
     "justChangedYourPasswordAndIt": "Passwort gerade geändert und es funktioniert nicht? Warten Sie ein bis zwei Minuten.",
     "settingsInfrastructure": "Einstellungen › Infrastruktur",
     "databaseRoles": "Datenbank › Rollen",
-    "sqlEditor": "SQL-Editor"
+    "sqlEditor": "SQL-Editor",
+    "password": "Passwort",
+    "resetItInDatabaseSettings": "Vergessen? Setzen Sie es unter <a>Datenbank › Einstellungen</a> zurück."
   },
   "apiKeyList": {
     "notConfiguredForThisProject": "Für dieses Projekt nicht eingerichtet.",
@@ -102,11 +104,36 @@
     "projectName": "Projektname",
     "production": "Produktion",
     "whatHappens": "Was passiert",
-    "everySecretIsGeneratedForThis": "Jedes Secret wird für diesen Stack erzeugt: Datenbankpasswort, JWT-Secret, API-Schlüssel und Verschlüsselungsschlüssel.",
+    "everySecretIsGeneratedForThis": "Alle anderen Secrets werden für diesen Stack erzeugt: JWT-Secret, API-Schlüssel, Verschlüsselungsschlüssel und die internen Passwörter der Datenbank.",
     "itGetsItsOwnPortsFor": "Er erhält eigene Ports für die API und Postgres aus den Bereichen, die auf diesem Server eingerichtet sind.",
     "itRunsSupabaseSOfficialDocker": "Er führt das offizielle Docker-Setup von Supabase in <span>{{slice}}</span> mit Log-Analysen aus. Der erste Stack kann einige Minuten dauern, während die Images heruntergeladen werden.",
     "cancel": "Abbrechen",
     "createStack": "Stack erstellen"
+  },
+  "databasePassword": {
+    "databasePassword": "Datenbankpasswort",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "generate": "Erzeugen",
+    "leaveItEmptyAndSupermixerMakesLater": "Leer lassen, dann erzeugt Supermixer eines. Sie sehen es später unter Datenbank › Einstellungen.",
+    "leaveItEmptyAndSupermixerMakes": "Leer lassen, dann erzeugt Supermixer eines.",
+    "onlyKeyboardCharacters": "Verwenden Sie nur Buchstaben, Ziffern, Leerzeichen und die Symbole einer Standardtastatur.",
+    "atLeastCharacters": "Verwenden Sie mindestens {{min}} Zeichen.",
+    "atMostCharacters": "Verwenden Sie höchstens {{max}} Zeichen.",
+    "strongPassword": "Starkes Passwort.",
+    "couldBeStronger": "Könnte stärker sein: Verwenden Sie 16 oder mehr Zeichen und mischen Sie Buchstaben, Ziffern und Symbole.",
+    "reveal": "Anzeigen",
+    "seeThisProjectSDatabasePassword": "das Datenbankpasswort dieses Projekts anzuzeigen",
+    "changeThisProjectSDatabasePassword": "das Datenbankpasswort dieses Projekts zu ändern",
+    "resetPassword": "Passwort zurücksetzen",
+    "resetTheDatabasePassword": "Datenbankpasswort zurücksetzen?",
+    "resetDescription": "Das alte Passwort funktioniert sofort nicht mehr. Apps und Werkzeuge, die sich als {{user}} verbinden, brauchen das neue. Supermixer, Supabase Studio und Edge Functions mit postgres-Zugriff stellen von selbst um.",
+    "changingTheDatabasePassword": "Datenbankpasswort wird geändert",
+    "changing": "Wird geändert…",
+    "loading": "Wird geladen",
+    "theStackIsBusyWaitFor": "Der Stack ist beschäftigt; warten Sie, bis er fertig ist",
+    "startTheStackFirst": "Starten Sie zuerst den Stack",
+    "connectedStackHint": "Supermixer verbindet sich mit dem Passwort aus den <a>Verbindungsdaten</a> dieses Projekts. Um es zu ändern, ändern Sie es zuerst dort, wo der Stack läuft, und dann in den Verbindungsdaten."
   },
   "logDrains": {
     "httpEndpoint": "HTTP-Endpunkt",
@@ -203,7 +230,7 @@
     "dismissed": "Verworfen",
     "theyCouldReadThisProjectS": "Die Person konnte die Schlüssel dieses Projekts lesen oder Edge Functions bereitstellen, die das können – sie hat sie also womöglich noch.",
     "alsoCheckTheProjectForAnything": "Prüfen Sie das Projekt auch auf Hinterlassenschaften: Berater › Änderungen vergleicht die Datenbank mit einem früheren Snapshot.",
-    "rotateAtLeastTheSecretKey": "Rotieren Sie mindestens den geheimen Schlüssel, das ältere JWT-Secret und die S3-Zugriffsschlüssel von Storage, zusammen oder einzeln; dieser Hinweis verschwindet, wenn alle drei neu sind.",
+    "rotateAtLeastTheSecretKey": "Rotieren Sie mindestens den geheimen Schlüssel, das ältere JWT-Secret und die S3-Zugriffsschlüssel von Storage, und setzen Sie das Datenbankpasswort unter Datenbank › Einstellungen zurück, zusammen oder einzeln; dieser Hinweis verschwindet, wenn alle vier neu sind.",
     "rotateTheKeysWhereTheStack": "Rotieren Sie die Schlüssel dort, wo der Stack läuft, aktualisieren Sie hier die Verbindung dieses Projekts und verwerfen Sie dann diesen Hinweis.",
     "rotateThisProjectSKeys": "Die Schlüssel dieses Projekts rotieren",
     "rotateKeys": "Schlüssel rotieren",
@@ -216,7 +243,7 @@
     "stopping": "Wird gestoppt…",
     "restarting": "Wird neu gestartet…",
     "deleting": "Wird gelöscht…",
-    "updatingFunctions": "Funktionen werden aktualisiert…",
+    "updating": "Wird aktualisiert…",
     "backingUp": "Backup läuft…",
     "restoring": "Wird wiederhergestellt…",
     "upgrading": "Upgrade läuft…",
@@ -238,7 +265,8 @@
     "theLastOperationDidnTFinish": "Der letzte Vorgang wurde nicht abgeschlossen. Lesen Sie die Ausgabe unten und versuchen Sie es erneut.",
     "supermixerIsWorkingOnTheStack": "Supermixer arbeitet am Stack.",
     "startThisStack": "diesen Stack zu starten",
-    "tryAgain": "Erneut versuchen"
+    "tryAgain": "Erneut versuchen",
+    "changingDatabasePassword": "Datenbankpasswort wird geändert…"
   },
   "upgrade": {
     "supabaseDocker": "supabase/docker @ {{short}}",

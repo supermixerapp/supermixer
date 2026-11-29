@@ -347,6 +347,7 @@ Because Supermixer holds a created stack's files, it can also change them, where
 - **Edge Functions:** deploy and edit functions, keep earlier versions to restore, and set their secrets.
 - **Auth settings** (**Authentication › Configuration**) and **Storage settings** (upload size limit, image transformations), applied by restarting just that service.
 - **S3 connection** (**Storage › S3 Connection**): the endpoint, region and keys for S3 clients.
+- **Database password**: chosen on **New project**, or generated. See or reset it in **Database › Settings**. It belongs to the `postgres` login only; the database's internal roles have their own generated password, and the pooler doesn't let superusers in.
 - **Key rotation** (**Settings › API Keys**): new API keys, JWT secret or signing key, S3 keys or the Edge Functions' database password. When someone who could see a project's keys leaves or loses access, its admins are told to rotate them; the notice goes once the secret key, the JWT secret and the S3 keys are all new.
 - **Backups and log drains** (**Database › Backups**, **Settings › Log Drains**).
 

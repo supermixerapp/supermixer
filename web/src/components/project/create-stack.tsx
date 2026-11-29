@@ -6,6 +6,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 
+import { DatabasePasswordField, databasePasswordProblem } from '@/components/project/database-password'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -27,12 +28,14 @@ export function CreateStackForm({
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [name, setName] = useState('')
+  // Empty: Supermixer makes one.
+  const [password, setPassword] = useState('')
   const create = useMutation({
     mutationFn: () =>
       unwrap(
         api.POST('/organizations/{slug}/projects/new-stack', {
           params: { path: { slug: org.slug } },
-          body: { name: name.trim() },
+          body: password ? { name: name.trim(), database_password: password } : { name: name.trim() },
         })
       ),
     onSuccess: async (project) => {
@@ -74,6 +77,12 @@ export function CreateStackForm({
                 onChange={(e) => setName(e.target.value)}
               />
             </FormField>
+            <DatabasePasswordField
+              id="stack-database-password"
+              value={password}
+              onChange={setPassword}
+              emptyHint={t('project:databasePassword.leaveItEmptyAndSupermixerMakesLater')}
+            />
           </div>
         </div>
         <div className="grid gap-4 px-card py-6 md:grid-cols-12 md:gap-x-6">
@@ -105,7 +114,7 @@ export function CreateStackForm({
             type="submit"
             variant="primary"
             loading={create.isPending}
-            disabled={!name.trim()}
+            disabled={!name.trim() || !!databasePasswordProblem(password)}
           >
             {t('project:createStack.createStack')}
           </Button>

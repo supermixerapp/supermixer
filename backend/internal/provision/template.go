@@ -61,7 +61,15 @@ services:
   studio:
     volumes:
       - studio-snippets:/app/snippets
-{{STUDIO_OFF}}{{API_GW}}  functions:
+    environment:
+      # Studio signs in as postgres (POSTGRES_USER_READ_WRITE): the database
+      # password (database_password.go), not the internal roles' one. Encoded,
+      # as Studio writes it into a connection string unescaped.
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD_URL:-${DATABASE_PASSWORD:-${POSTGRES_PASSWORD}}}
+{{STUDIO_OFF}}  meta:
+    environment:
+      PG_META_DB_PASSWORD: ${DATABASE_PASSWORD:-${POSTGRES_PASSWORD}}
+{{API_GW}}  functions:
     env_file:
       - ./functions.env
     environment:
@@ -245,7 +253,7 @@ var envKey = regexp.MustCompile(`^([A-Z][A-Z0-9_]*)=`)
 
 // renderEnv sets each key in example: replacing its first line, or appending
 // it. Values are written as they are, as Supabase's scripts do; generated
-// values never contain newlines or quotes.
+// values never contain newlines or quotes, and callers quote others (envValue).
 func renderEnv(example string, values map[string]string) string {
 	lines := splitLines(example)
 	done := map[string]bool{}
@@ -279,6 +287,15 @@ func renderEnv(example string, values map[string]string) string {
 		}
 	}
 	return out
+}
+
+// envValue is v as a .env value Compose (and parseEnvText) reads back as v:
+// quoted only if it has to be.
+func envValue(v string) string {
+	if strings.ContainsAny(v, "$# \t\r\n") || strings.HasPrefix(v, "'") || strings.HasPrefix(v, `"`) {
+		return quoteEnv(v)
+	}
+	return v
 }
 
 // ReadEnv reads KEY=value lines from a stack's .env.

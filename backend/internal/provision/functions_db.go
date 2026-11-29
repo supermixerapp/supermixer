@@ -29,10 +29,11 @@ const (
 )
 
 // FunctionsDBLogin is the user:password the overlay puts in SUPABASE_DB_URL.
-// Both passwords are hex, so they need no escaping in a URL.
+// The postgres login has the database password, percent-encoded; the
+// functions' own is hex.
 func FunctionsDBLogin(access DBAccess, env map[string]string) string {
 	if access == DBAccessPostgres {
-		return "postgres:" + env["POSTGRES_PASSWORD"]
+		return "postgres:" + urlPassword(DatabasePasswordOf(env))
 	}
 	return FunctionsDBRole + ":" + env["FUNCTIONS_DB_PASSWORD"]
 }
@@ -71,6 +72,14 @@ func PrepareEnv(dir string) error {
 		set["FUNCTIONS_DB_PASSWORD"] = fmt.Sprintf("%x", b)
 		env["FUNCTIONS_DB_PASSWORD"] = set["FUNCTIONS_DB_PASSWORD"]
 	}
+	if env[DatabasePasswordEnv] == "" {
+		// The password postgres has had so far (Supabase's compose file sets it).
+		set[DatabasePasswordEnv] = envValue(env["POSTGRES_PASSWORD"])
+		env[DatabasePasswordEnv] = env["POSTGRES_PASSWORD"]
+	}
+	if env[DatabasePasswordURLEnv] == "" {
+		set[DatabasePasswordURLEnv] = urlPassword(DatabasePasswordOf(env))
+	}
 	if env["FUNCTIONS_DB_LOGIN"] == "" {
 		set["FUNCTIONS_DB_LOGIN"] = FunctionsDBLogin(DBAccessServiceRole, env)
 	}
@@ -96,15 +105,33 @@ func UpdateEnv(dir string, values map[string]string) error {
 
 var hexPassword = regexp.MustCompile(`^[0-9a-f]{16,128}$`)
 
-// EnsureFunctionsRole creates or updates functions_user in the stack's
-// database, as supabase_admin inside the db container. It runs after every
-// start, so it also repairs a role someone changed by hand.
-func (c Compose) EnsureFunctionsRole(ctx context.Context, log io.Writer, password string) error {
-	if !hexPassword.MatchString(password) {
-		return fmt.Errorf("the functions' database password isn't a generated one")
+// EnsureDatabase sets up what Supermixer needs in the stack's database, as
+// supabase_admin inside the db container. It runs after every start, so it
+// also repairs anything someone changed by hand:
+//   - functions_user, the Edge Functions' login (see above);
+//   - the postgres role's password, the database password in .env (see
+//     database_password.go): a fresh database has POSTGRES_PASSWORD;
+//   - the pooler refusing superusers (poolerAuthSQL).
+func (c Compose) EnsureDatabase(ctx context.Context, log io.Writer, env map[string]string) error {
+	sql, err := databaseSetupSQL(env)
+	if err != nil {
+		return err
 	}
-	// log_statement off first: the password must not reach the stack's logs.
-	sql := `set log_statement = 'none';
+	return c.RunInput(ctx, log, strings.NewReader(sql),
+		"exec", "-T", "db", "psql", "-U", "supabase_admin", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-q", "-f", "-")
+}
+
+func databaseSetupSQL(env map[string]string) (string, error) {
+	password := env["FUNCTIONS_DB_PASSWORD"]
+	if !hexPassword.MatchString(password) {
+		return "", fmt.Errorf("the functions' database password isn't a generated one")
+	}
+	postgres, err := postgresPasswordSQL(env)
+	if err != nil {
+		return "", err
+	}
+	// log_statement off first: passwords must not reach the stack's logs.
+	return `set log_statement = 'none';
 do $do$
 begin
   if not exists (select from pg_roles where rolname = '` + FunctionsDBRole + `') then
@@ -117,7 +144,5 @@ grant service_role to ` + FunctionsDBRole + `;
 -- Sessions act as service_role (its grants and RLS bypass), nothing more.
 alter role ` + FunctionsDBRole + ` set role = 'service_role';
 comment on role ` + FunctionsDBRole + ` is 'Edge Functions log in as this (set up by Supermixer); sessions act as service_role.';
-`
-	return c.RunInput(ctx, log, strings.NewReader(sql),
-		"exec", "-T", "db", "psql", "-U", "supabase_admin", "-d", "postgres", "-v", "ON_ERROR_STOP=1", "-q", "-f", "-")
+` + postgres + poolerAuthSQL, nil
 }

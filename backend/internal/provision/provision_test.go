@@ -614,10 +614,11 @@ func TestOldStacksArePrepared(t *testing.T) {
 	if string(before) != string(after) {
 		t.Error("preparing twice changed .env")
 	}
-	if FunctionsDBLogin(DBAccessPostgres, env) != "postgres:abc123" {
+	if FunctionsDBLogin(DBAccessPostgres, env) != "postgres:abc123" || env[DatabasePasswordEnv] != "abc123" {
 		t.Error("postgres login")
 	}
-	if err := (Compose{}).EnsureFunctionsRole(context.Background(), nil, "x'; drop role postgres; --"); err == nil {
+	if err := (Compose{}).EnsureDatabase(context.Background(), nil, map[string]string{
+		"FUNCTIONS_DB_PASSWORD": "x'; drop role postgres; --", "POSTGRES_PASSWORD": "abc123"}); err == nil {
 		t.Error("used a password that isn't hex")
 	}
 }
@@ -662,6 +663,63 @@ func TestFunctionsDatabaseURLAsComposeResolvesIt(t *testing.T) {
 	}
 	if got := url(); got != "postgresql://postgres:"+secrets.PostgresPassword+"@db:5432/postgres" {
 		t.Fatalf("after choosing postgres: %q", got)
+	}
+}
+
+// Every service that signs in as postgres gets the database password exactly,
+// whatever it has in it; the internal roles keep POSTGRES_PASSWORD.
+func TestDatabasePasswordAsComposeResolvesIt(t *testing.T) {
+	if _, err := exec.LookPath("docker"); err != nil {
+		t.Skip("no docker CLI")
+	}
+	dir := filepath.Join(t.TempDir(), "s")
+	secrets, _ := GenerateSecrets(time.Now())
+	pw := `it's "q" \ $HOME ${X} #1 @/:`
+	env := secrets.Env()
+	env[StudioEnv] = "true"
+	maps.Copy(env, DatabasePasswordSettings(env, pw))
+	if err := WriteStack(Layout{Dir: dir, Project: "supermixer-x"}, env); err != nil {
+		t.Fatal(err)
+	}
+	written, _ := ReadEnv(dir)
+	if err := UpdateEnv(dir, map[string]string{"FUNCTIONS_DB_LOGIN": FunctionsDBLogin(DBAccessPostgres, written)}); err != nil {
+		t.Fatal(err)
+	}
+	if err := PrepareStack(dir); err != nil {
+		t.Fatal(err)
+	}
+	cmd := exec.Command("docker", "compose", "config", "--format", "json")
+	cmd.Dir = dir
+	out, err := cmd.Output()
+	if err != nil {
+		t.Skipf("docker compose config: %v", err)
+	}
+	var cfg struct {
+		Services map[string]struct {
+			Environment map[string]*string `json:"environment"`
+		} `json:"services"`
+	}
+	if err := json.Unmarshal(out, &cfg); err != nil {
+		t.Fatal(err)
+	}
+	get := func(service, key string) string {
+		// compose config writes $ as $$.
+		return strings.ReplaceAll(deref(cfg.Services[service].Environment[key]), "$$", "$")
+	}
+	if got := get("meta", "PG_META_DB_PASSWORD"); got != pw {
+		t.Errorf("pg-meta: %q", got)
+	}
+	if got := get("studio", "POSTGRES_PASSWORD"); got != urlPassword(pw) {
+		t.Errorf("studio: %q", got)
+	}
+	if got := get("functions", "SUPABASE_DB_URL"); got != "postgresql://postgres:"+urlPassword(pw)+"@db:5432/postgres" {
+		t.Errorf("functions: %q", got)
+	}
+	if got := get("db", "POSTGRES_PASSWORD"); got != secrets.PostgresPassword {
+		t.Errorf("db: %q", got)
+	}
+	if got := get("rest", "PGRST_DB_URI"); !strings.Contains(got, ":"+secrets.PostgresPassword+"@") {
+		t.Errorf("rest: %q", got)
 	}
 }
 

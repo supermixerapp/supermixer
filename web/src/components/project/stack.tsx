@@ -66,11 +66,12 @@ export const OPERATION_LABELS = localized((): Record<NonNullable<Stack['operatio
   stopping: t('project:stack.stopping'),
   restarting: t('project:stack.restarting'),
   deleting: t('project:stack.deleting'),
-  updating: t('project:stack.updatingFunctions'),
+  updating: t('project:stack.updating'),
   backing_up: t('project:stack.backingUp'),
   restoring: t('project:stack.restoring'),
   upgrading: t('project:stack.upgrading'),
   rotating_keys: t('project:stack.rotatingKeys'),
+  changing_database_password: t('project:stack.changingDatabasePassword'),
 }))
 
 export const STACK_STATUS = localized((): Record<
@@ -91,7 +92,7 @@ export function StackBadge({ stack }: { stack: Pick<Stack, 'status' | 'operation
 }
 
 /** Whether a project's health checks mean anything right now. Updating
- * functions only restarts the functions service; a backup stops nothing. */
+ * (functions, logs, a setting) restarts a service or two; a backup stops nothing. */
 export const stackUp = (stack: Pick<Stack, 'status' | 'operation'> | null | undefined) =>
   !stack ||
   (stack.status === 'running' &&

@@ -86,9 +86,13 @@ func adviseRotationForUser(ctx context.Context, q *db.Queries, user db.User, rea
 
 // answeringRotations are the keys that give full access, so must be new to
 // answer the advisories: the secret key, the JWT secret behind the
-// service_role key, and Storage's S3 keys (which pass every bucket's
-// policies). Rotated together or one by one; each rotation after the advice.
-var answeringRotations = []string{string(provision.RotateSecretKey), string(provision.RotateJWTSecret), string(provision.RotateS3Keys)}
+// service_role key, Storage's S3 keys (which pass every bucket's policies),
+// and the database password (revealable, and the postgres login: reset in
+// Database › Settings). Changed together or one by one; each after the advice.
+var answeringRotations = []string{string(provision.RotateSecretKey), string(provision.RotateJWTSecret), string(provision.RotateS3Keys), databasePasswordRotation}
+
+// databasePasswordRotation is a database password reset, as key_rotations records it.
+const databasePasswordRotation = "database_password"
 
 func (h *handlers) ListRotationAdvisories(ctx context.Context, req api.ListRotationAdvisoriesRequestObject) (api.ListRotationAdvisoriesResponseObject, error) {
 	a, err := h.loadProject(ctx, req.Ref, rbac.ProjectSecretsRead, "view this project's keys")

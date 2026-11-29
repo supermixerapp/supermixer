@@ -148,7 +148,17 @@ func TestStudioSetting(t *testing.T) {
 	if envOf()[provision.StudioEnv] != "true" || strings.Contains(overlay(), "profiles:") {
 		t.Fatal("not recorded as on")
 	}
-	if log, _ := os.ReadFile(calls); len(strings.Split(strings.TrimSpace(string(log)), "\n")) != 1 {
+	// Besides the database setup every running stack gets when Supermixer
+	// starts (applyDatabaseSetup), which recreates nothing.
+	waitFor("exec -T db psql -U supabase_admin")
+	log, _ := os.ReadFile(calls)
+	var others []string
+	for _, l := range strings.Split(strings.TrimSpace(string(log)), "\n") {
+		if !strings.Contains(l, "exec -T db psql -U supabase_admin") {
+			others = append(others, l)
+		}
+	}
+	if len(others) != 1 {
 		t.Errorf("more than Studio was touched:\n%s", log)
 	}
 }

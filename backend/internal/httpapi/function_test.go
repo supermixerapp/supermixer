@@ -173,7 +173,8 @@ func TestEdgeFunctionsOfCreatedStacks(t *testing.T) {
 		t.Fatalf("set = %+v", settings)
 	}
 	created, _ = provision.ReadEnv(filepath.Join(stacks, ref))
-	if created["FUNCTIONS_DB_LOGIN"] != "postgres:"+created["POSTGRES_PASSWORD"] {
+	// The postgres login's own password, not the internal roles'.
+	if pw := created[provision.DatabasePasswordEnv]; pw == "" || pw == created["POSTGRES_PASSWORD"] || created["FUNCTIONS_DB_LOGIN"] != "postgres:"+pw {
 		t.Error("FUNCTIONS_DB_LOGIN isn't postgres's")
 	}
 	admin.must(200, "PUT", base+"/function-settings", map[string]string{"database_access": "service_role"}, nil)

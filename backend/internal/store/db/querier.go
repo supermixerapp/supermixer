@@ -241,6 +241,8 @@ type Querier interface {
 	UpdateMemberRole(ctx context.Context, arg UpdateMemberRoleParams) error
 	UpdateOrganization(ctx context.Context, arg UpdateOrganizationParams) (Organization, error)
 	UpdateProject(ctx context.Context, arg UpdateProjectParams) (Project, error)
+	// Only the stored credentials, so a change made meanwhile (a rename) stays.
+	UpdateProjectSecrets(ctx context.Context, arg UpdateProjectSecretsParams) (Project, error)
 	UpdateSnippet(ctx context.Context, arg UpdateSnippetParams) (SqlSnippet, error)
 	UpdateUser(ctx context.Context, arg UpdateUserParams) (User, error)
 	UpdateWebhook(ctx context.Context, arg UpdateWebhookParams) (OrgWebhook, error)

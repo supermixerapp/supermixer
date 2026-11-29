@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
 import { DatabasePage } from '@/components/database/catalog-page'
+import { DatabasePasswordRow } from '@/components/project/database-password'
 import { SettingsSection } from '@/components/layout/section'
 import { Alert } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
@@ -33,6 +34,9 @@ function DatabaseSettingsPage() {
               <Row label={t('database:databaseSettings.host')}>{project.database.host}:{project.database.port}</Row>
               <Row label={t('database:databaseSettings.database')}>{project.database.name}</Row>
               <Row label={t('database:databaseSettings.user')}>{project.database.user}</Row>
+              <Row label={t('database:databaseSettings.password')}>
+                <DatabasePasswordRow project={project} />
+              </Row>
               <Row label={t('database:databaseSettings.sslMode')}>{project.database.sslmode}</Row>
             </>
           )}

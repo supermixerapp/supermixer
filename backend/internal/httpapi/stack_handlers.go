@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -114,7 +115,7 @@ func (h *handlers) CreateStack(ctx context.Context, req api.CreateStackRequestOb
 	if err != nil {
 		return nil, err
 	}
-	out, err := h.createStack(ctx, a, req.Body.Name, nil, nil)
+	out, err := h.createStack(ctx, a, req.Body.Name, deref(req.Body.DatabasePassword), nil, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -122,13 +123,17 @@ func (h *handlers) CreateStack(ctx context.Context, req api.CreateStackRequestOb
 }
 
 // createStack creates a project and starts its stack in the background.
+// dbPassword is the postgres login's password; empty, one is generated.
 // stage, if given, adds files to the stack's folder before it's committed
 // (a backup to restore, which upStack then replays).
-func (h *handlers) createStack(ctx context.Context, a *orgAccess, rawName string, auditMeta map[string]any,
+func (h *handlers) createStack(ctx context.Context, a *orgAccess, rawName, dbPassword string, auditMeta map[string]any,
 	stage func(dir string) error) (api.Project, error) {
 	pv := h.deps.Config.Provisioning
 	name, err := validProjectName(rawName)
 	if err != nil {
+		return api.Project{}, err
+	}
+	if dbPassword, err = databasePassword(dbPassword); err != nil {
 		return api.Project{}, err
 	}
 	ports, err := h.allocatePorts(ctx, pv)
@@ -168,7 +173,7 @@ func (h *handlers) createStack(ctx context.Context, a *orgAccess, rawName string
 		if err != nil {
 			return err
 		}
-		conn := managedConnection(pv, ref, ports, secrets, apiKeys, tlsOn)
+		conn := managedConnection(pv, ref, ports, dbPassword, secrets, apiKeys, tlsOn)
 		sealed, err := h.seal(ref, conn)
 		if err != nil {
 			return err
@@ -211,6 +216,7 @@ func (h *handlers) createStack(ctx context.Context, a *orgAccess, rawName string
 		for k, v := range stackEnv(pv, ref, ports, tlsOn) {
 			env[k] = v
 		}
+		maps.Copy(env, provision.DatabasePasswordSettings(env, dbPassword))
 		layout = h.stackLayout(ref)
 		if err := provision.WriteStack(layout, env); err != nil {
 			return newError(http.StatusInternalServerError, "writing the stack's files: %v", err)
@@ -311,12 +317,14 @@ func stackEnv(pv config.Provisioning, ref string, p provision.Ports, tls bool) m
 
 // managedConnection is a stack Supermixer created, at the addresses users
 // reach it at (Supermixer itself may dial connect_host: see StackNetwork).
-func managedConnection(pv config.Provisioning, ref string, p provision.Ports, s provision.Secrets, k provision.APIKeys, tls bool) stack.Connection {
+// dbPassword is the postgres login's (not POSTGRES_PASSWORD: see
+// provision/database_password.go).
+func managedConnection(pv config.Provisioning, ref string, p provision.Ports, dbPassword string, s provision.Secrets, k provision.APIKeys, tls bool) stack.Connection {
 	return stack.Connection{
 		APIURL: publicURL(pv, p.API, tls),
 		Database: stack.Database{
 			Host: strings.Trim(pv.PublicHost, "[]"), Port: p.DB, Name: "postgres", User: "postgres." + ref,
-			Password: s.PostgresPassword, SSLMode: stackSSLMode(tls),
+			Password: dbPassword, SSLMode: stackSSLMode(tls),
 		},
 		Keys: stack.Keys{
 			Anon: s.AnonKey, ServiceRole: s.ServiceRoleKey, JWTSecret: s.JWTSecret,
@@ -387,8 +395,6 @@ const (
 	stackStale     = 3 * time.Minute
 )
 
-// upStack starts a stack: its files brought up to this version, compose up,
-// then the functions' database login made sure of.
 // upStack starts a stack. It also finishes what a restore left: an in-place
 // restore that was interrupted goes back to the previous database, and a
 // project created from a backup restores it (again, if it failed before).
@@ -470,7 +476,7 @@ func (h *handlers) bringUp(ctx context.Context, ref string, log io.Writer) error
 			return fmt.Errorf("removing Supabase Studio: %w", err)
 		}
 	}
-	return h.ensureFunctionsRole(ctx, ref, log)
+	return h.ensureDatabase(ctx, ref, log)
 }
 
 // checkCompose refuses a Docker Compose too old for stacks without Studio,
@@ -496,13 +502,15 @@ func dirExists(path string) bool {
 	return err == nil && fi.IsDir()
 }
 
-func (h *handlers) ensureFunctionsRole(ctx context.Context, ref string, log io.Writer) error {
+// ensureDatabase sets up the logins in the stack's database (see
+// provision.EnsureDatabase), after every start.
+func (h *handlers) ensureDatabase(ctx context.Context, ref string, log io.Writer) error {
 	env, err := provision.ReadEnv(h.stackLayout(ref).Dir)
 	if err != nil {
 		return err
 	}
-	if err := h.compose(ref).EnsureFunctionsRole(ctx, log, env["FUNCTIONS_DB_PASSWORD"]); err != nil {
-		return fmt.Errorf("setting up the Edge Functions' database login: %w", err)
+	if err := h.compose(ref).EnsureDatabase(ctx, log, env); err != nil {
+		return fmt.Errorf("setting up the stack's database logins: %w", err)
 	}
 	return nil
 }
@@ -840,7 +848,7 @@ func (h *handlers) StackAction(ctx context.Context, req api.StackActionRequestOb
 			if err := c.Restart(ctx, log); err != nil {
 				return err
 			}
-			return h.ensureFunctionsRole(ctx, p.Ref, log)
+			return h.ensureDatabase(ctx, p.Ref, log)
 		})
 	default:
 		return nil, badRequest("unknown action")

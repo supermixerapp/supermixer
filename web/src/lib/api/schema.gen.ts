@@ -1892,6 +1892,35 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/projects/{ref}/database-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: components["parameters"]["Ref"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change a created stack's database password
+         * @description Sets a new password for the postgres login, in the stack's .env and Supermixer's copy, then (if
+         *     the stack runs) recreates the services that sign in with it. The old password stops working at
+         *     once. Runs in the background. Stacks Supermixer connects to change it where they run (409).
+         */
+        put: operations["resetDatabasePassword"];
+        /**
+         * The user and password Supermixer connects to the project's database with
+         * @description For a created stack, the postgres login (through the pooler, postgres.<ref>). Needs the same
+         *     access as revealing secret API keys, and is recorded in the audit log.
+         */
+        post: operations["revealDatabasePassword"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/projects/{ref}/advisors/lints": {
         parameters: {
             query?: never;
@@ -2233,7 +2262,7 @@ export interface components {
         /** @enum {string} */
         StackStatus: "provisioning" | "running" | "paused" | "failed" | "deleting";
         /** @enum {string} */
-        StackOperation: "starting" | "stopping" | "restarting" | "deleting" | "updating" | "backing_up" | "restoring" | "upgrading" | "rotating_keys";
+        StackOperation: "starting" | "stopping" | "restarting" | "deleting" | "updating" | "backing_up" | "restoring" | "upgrading" | "rotating_keys" | "changing_database_password";
         /** @description Set on projects Supermixer created; null for connected ones. */
         Stack: {
             status: components["schemas"]["StackStatus"];
@@ -5295,6 +5324,11 @@ export interface operations {
             content: {
                 "application/json": {
                     name: string;
+                    /**
+                     * @description The postgres login's password: printable ASCII (spaces too). Left out, Supermixer
+                     *     generates one; see it later with POST /projects/{ref}/database-password.
+                     */
+                    database_password?: string;
                 };
             };
         };
@@ -6487,6 +6521,62 @@ export interface operations {
                 content: {
                     "application/json": {
                         username: string;
+                        password: string;
+                    };
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    resetDatabasePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: components["parameters"]["Ref"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Printable ASCII (spaces too). Left out, Supermixer generates one. */
+                    password?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Started. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StackDetail"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    revealDatabasePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: components["parameters"]["Ref"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The login. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        user: string;
                         password: string;
                     };
                 };

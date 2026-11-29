@@ -43,10 +43,9 @@ func (h *handlers) saveConnection(ctx context.Context, p db.Project, conn stack.
 	if err != nil {
 		return p, err
 	}
-	updated, err := h.deps.Store.Queries.UpdateProject(ctx, db.UpdateProjectParams{
-		ID: p.ID, Name: p.Name, ApiUrl: p.ApiUrl, StudioUrl: p.StudioUrl, DbHost: p.DbHost, DbPort: p.DbPort,
-		DbName: p.DbName, DbUser: p.DbUser, DbSslmode: p.DbSslmode, Secrets: sealed,
-	})
+	// Only the secrets: p may be from before a change someone made meanwhile
+	// (a password reset or key rotation runs for a while).
+	updated, err := h.deps.Store.Queries.UpdateProjectSecrets(ctx, db.UpdateProjectSecretsParams{ID: p.ID, Secrets: sealed})
 	h.pools.Forget(p.Ref)
 	return updated, err
 }

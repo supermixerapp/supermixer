@@ -32,7 +32,9 @@
     "justChangedYourPasswordAndIt": "パスワードを変更したばかりで使えない場合は、1〜2 分待ってください。",
     "settingsInfrastructure": "設定 › インフラ",
     "databaseRoles": "データベース › ロール",
-    "sqlEditor": "SQL エディタ"
+    "sqlEditor": "SQL エディタ",
+    "password": "パスワード",
+    "resetItInDatabaseSettings": "忘れた場合は <a>データベース › 設定</a> でリセットできます。"
   },
   "apiKeyList": {
     "notConfiguredForThisProject": "このプロジェクトでは設定されていません。",
@@ -101,11 +103,36 @@
     "projectName": "プロジェクト名",
     "production": "本番",
     "whatHappens": "行われること",
-    "everySecretIsGeneratedForThis": "データベースのパスワード、JWT シークレット、API キー、暗号化キーなど、すべてのシークレットをこのスタック用に生成します。",
+    "everySecretIsGeneratedForThis": "JWT シークレット、API キー、暗号化キー、データベースの内部パスワードなど、その他のシークレットはすべてこのスタック用に生成します。",
     "itGetsItsOwnPortsFor": "このサーバーに設定された範囲から、API と Postgres 用の専用ポートが割り当てられます。",
     "itRunsSupabaseSOfficialDocker": "Supabase 公式の Docker 構成 <span>{{slice}}</span> をログ分析付きで実行します。最初のスタックはイメージのダウンロードに数分かかることがあります。",
     "cancel": "キャンセル",
     "createStack": "スタックを作成"
+  },
+  "databasePassword": {
+    "databasePassword": "データベースのパスワード",
+    "show": "表示",
+    "hide": "非表示",
+    "generate": "生成",
+    "leaveItEmptyAndSupermixerMakesLater": "空欄のままにすると Supermixer が作成します。後から データベース › 設定 で確認できます。",
+    "leaveItEmptyAndSupermixerMakes": "空欄のままにすると Supermixer が作成します。",
+    "onlyKeyboardCharacters": "英字、数字、スペース、標準キーボードの記号だけを使ってください。",
+    "atLeastCharacters": "{{min}} 文字以上にしてください。",
+    "atMostCharacters": "{{max}} 文字以内にしてください。",
+    "strongPassword": "強力なパスワードです。",
+    "couldBeStronger": "もっと強くできます: 英字、数字、記号を混ぜて 16 文字以上にしてください。",
+    "reveal": "表示",
+    "seeThisProjectSDatabasePassword": "このプロジェクトのデータベースのパスワードを表示する",
+    "changeThisProjectSDatabasePassword": "このプロジェクトのデータベースのパスワードを変更する",
+    "resetPassword": "パスワードをリセット",
+    "resetTheDatabasePassword": "データベースのパスワードをリセットしますか？",
+    "resetDescription": "古いパスワードはすぐに使えなくなります。{{user}} として接続するアプリやツールには新しいパスワードが必要です。Supermixer、Supabase Studio、postgres へのアクセス権を持つ Edge Functions は自動で切り替わります。",
+    "changingTheDatabasePassword": "データベースのパスワードを変更中",
+    "changing": "変更中…",
+    "loading": "読み込み中",
+    "theStackIsBusyWaitFor": "スタックが処理中です。完了をお待ちください",
+    "startTheStackFirst": "先にスタックを開始してください",
+    "connectedStackHint": "Supermixer はこのプロジェクトの<a>接続情報</a>にあるパスワードで接続します。変更するには、まずスタックが動いている場所で変更し、次に接続情報を変更してください。"
   },
   "logDrains": {
     "httpEndpoint": "HTTP エンドポイント",
@@ -201,7 +228,7 @@
     "dismissed": "閉じました",
     "theyCouldReadThisProjectS": "この人はこのプロジェクトのキーを読めたか、読める Edge Functions をデプロイできたため、まだキーを持っている可能性があります。",
     "alsoCheckTheProjectForAnything": "置き去りにされたものがないかもプロジェクトを確認してください: アドバイザー › 変更 で、データベースを以前のスナップショットと比較できます。",
-    "rotateAtLeastTheSecretKey": "少なくともシークレットキー、従来の JWT シークレット、Storage の S3 アクセスキーを、まとめてまたは個別にローテーションしてください。3 つすべてが新しくなると、このお知らせは消えます。",
+    "rotateAtLeastTheSecretKey": "少なくともシークレットキー、従来の JWT シークレット、Storage の S3 アクセスキーをローテーションし、データベース › 設定 でデータベースのパスワードをリセットしてください。まとめてでも個別でも構いません。4 つすべてが新しくなると、このお知らせは消えます。",
     "rotateTheKeysWhereTheStack": "スタックが動いている場所でキーをローテーションし、ここでこのプロジェクトの接続を更新してから、このお知らせを閉じてください。",
     "rotateThisProjectSKeys": "このプロジェクトのキーをローテーション",
     "rotateKeys": "キーをローテーション",
@@ -214,7 +241,7 @@
     "stopping": "停止中…",
     "restarting": "再起動中…",
     "deleting": "削除中…",
-    "updatingFunctions": "関数を更新中…",
+    "updating": "更新中…",
     "backingUp": "バックアップ中…",
     "restoring": "復元中…",
     "upgrading": "アップグレード中…",
@@ -236,7 +263,8 @@
     "theLastOperationDidnTFinish": "前回の操作が完了しませんでした。下の出力を読んでから、もう一度お試しください。",
     "supermixerIsWorkingOnTheStack": "Supermixer がスタックを処理しています。",
     "startThisStack": "このスタックを開始する",
-    "tryAgain": "再試行"
+    "tryAgain": "再試行",
+    "changingDatabasePassword": "データベースのパスワードを変更中…"
   },
   "upgrade": {
     "supabaseDocker": "supabase/docker @ {{short}}",

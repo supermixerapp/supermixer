@@ -24,6 +24,11 @@ ORDER BY p.name;
 -- name: ListProjectsByOrganization :many
 SELECT * FROM projects WHERE organization_id = $1 ORDER BY name;
 
+-- name: UpdateProjectSecrets :one
+-- Only the stored credentials, so a change made meanwhile (a rename) stays.
+UPDATE projects SET secrets = $2, updated_at = now() WHERE id = $1
+RETURNING *;
+
 -- name: UpdateProject :one
 UPDATE projects
 SET name = $2, api_url = $3, studio_url = $4, db_host = $5, db_port = $6, db_name = $7,

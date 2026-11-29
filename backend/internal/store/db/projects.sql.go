@@ -678,3 +678,45 @@ func (q *Queries) UpdateProject(ctx context.Context, arg UpdateProjectParams) (P
 	)
 	return i, err
 }
+
+const updateProjectSecrets = `-- name: UpdateProjectSecrets :one
+UPDATE projects SET secrets = $2, updated_at = now() WHERE id = $1
+RETURNING id, ref, organization_id, name, api_url, studio_url, db_host, db_port, db_name, db_user, db_sslmode, secrets, created_by, created_at, updated_at, managed, stack_status, stack_error, stack_status_at, stack_template, stack_api_port, stack_db_port, stack_pooler_port
+`
+
+type UpdateProjectSecretsParams struct {
+	ID      uuid.UUID `json:"id"`
+	Secrets []byte    `json:"secrets"`
+}
+
+// Only the stored credentials, so a change made meanwhile (a rename) stays.
+func (q *Queries) UpdateProjectSecrets(ctx context.Context, arg UpdateProjectSecretsParams) (Project, error) {
+	row := q.db.QueryRow(ctx, updateProjectSecrets, arg.ID, arg.Secrets)
+	var i Project
+	err := row.Scan(
+		&i.ID,
+		&i.Ref,
+		&i.OrganizationID,
+		&i.Name,
+		&i.ApiUrl,
+		&i.StudioUrl,
+		&i.DbHost,
+		&i.DbPort,
+		&i.DbName,
+		&i.DbUser,
+		&i.DbSslmode,
+		&i.Secrets,
+		&i.CreatedBy,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Managed,
+		&i.StackStatus,
+		&i.StackError,
+		&i.StackStatusAt,
+		&i.StackTemplate,
+		&i.StackApiPort,
+		&i.StackDbPort,
+		&i.StackPoolerPort,
+	)
+	return i, err
+}

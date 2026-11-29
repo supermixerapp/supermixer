@@ -32,7 +32,9 @@
     "justChangedYourPasswordAndIt": "Just changed your password and it isn't working? Give it a minute or two.",
     "settingsInfrastructure": "Settings › Infrastructure",
     "databaseRoles": "Database › Roles",
-    "sqlEditor": "SQL Editor"
+    "sqlEditor": "SQL Editor",
+    "password": "Password",
+    "resetItInDatabaseSettings": "Forgot it? Reset it in <a>Database › Settings</a>."
   },
   "apiKeyList": {
     "notConfiguredForThisProject": "Not configured for this project.",
@@ -102,11 +104,36 @@
     "projectName": "Project name",
     "production": "Production",
     "whatHappens": "What happens",
-    "everySecretIsGeneratedForThis": "Every secret is generated for this stack: database password, JWT secret, API keys and encryption keys.",
+    "everySecretIsGeneratedForThis": "Every other secret is generated for this stack: JWT secret, API keys, encryption keys and the database's internal passwords.",
     "itGetsItsOwnPortsFor": "It gets its own ports for the API and Postgres from the ranges this server is configured with.",
     "itRunsSupabaseSOfficialDocker": "It runs Supabase's official Docker setup at <span>{{slice}}</span>, with log analytics. The first stack can take several minutes while images download.",
     "cancel": "Cancel",
     "createStack": "Create stack"
+  },
+  "databasePassword": {
+    "databasePassword": "Database password",
+    "show": "Show",
+    "hide": "Hide",
+    "generate": "Generate",
+    "leaveItEmptyAndSupermixerMakesLater": "Leave it empty and Supermixer makes one. You can see it later in Database › Settings.",
+    "leaveItEmptyAndSupermixerMakes": "Leave it empty and Supermixer makes one.",
+    "onlyKeyboardCharacters": "Use only letters, digits, spaces and the symbols on a standard keyboard.",
+    "atLeastCharacters": "Use at least {{min}} characters.",
+    "atMostCharacters": "Use at most {{max}} characters.",
+    "strongPassword": "Strong password.",
+    "couldBeStronger": "Could be stronger: use 16 or more characters, mixing letters, digits and symbols.",
+    "reveal": "Reveal",
+    "seeThisProjectSDatabasePassword": "see this project's database password",
+    "changeThisProjectSDatabasePassword": "change this project's database password",
+    "resetPassword": "Reset password",
+    "resetTheDatabasePassword": "Reset the database password?",
+    "resetDescription": "The old password stops working at once. Apps and tools that connect as {{user}} need the new one. Supermixer, Supabase Studio and Edge Functions given postgres access switch over by themselves.",
+    "changingTheDatabasePassword": "Changing the database password",
+    "changing": "Changing…",
+    "loading": "Loading",
+    "theStackIsBusyWaitFor": "The stack is busy; wait for it to finish",
+    "startTheStackFirst": "Start the stack first",
+    "connectedStackHint": "Supermixer connects with the password in this project's <a>connection details</a>. To change it, change it where the stack runs first, then in the connection details."
   },
   "logDrains": {
     "httpEndpoint": "HTTP endpoint",
@@ -203,7 +230,7 @@
     "dismissed": "Dismissed",
     "theyCouldReadThisProjectS": "They could read this project’s keys, or deploy Edge Functions that can, so they may still have them.",
     "alsoCheckTheProjectForAnything": "Also check the project for anything they may have left behind: Advisors › Changes compares the database with a snapshot from before.",
-    "rotateAtLeastTheSecretKey": "Rotate at least the secret key, the legacy JWT secret and the Storage S3 access keys, together or one by one; this notice goes once all three are new.",
+    "rotateAtLeastTheSecretKey": "Rotate at least the secret key, the legacy JWT secret and the Storage S3 access keys, and reset the database password in Database › Settings, together or one by one; this notice goes once all four are new.",
     "rotateTheKeysWhereTheStack": "Rotate the keys where the stack runs, update this project’s connection here, then dismiss this.",
     "rotateThisProjectSKeys": "Rotate this project's keys",
     "rotateKeys": "Rotate keys",
@@ -216,7 +243,7 @@
     "stopping": "Stopping…",
     "restarting": "Restarting…",
     "deleting": "Deleting…",
-    "updatingFunctions": "Updating functions…",
+    "updating": "Updating…",
     "backingUp": "Backing up…",
     "restoring": "Restoring…",
     "upgrading": "Upgrading…",
@@ -238,7 +265,8 @@
     "theLastOperationDidnTFinish": "The last operation didn’t finish. Read the output below, then try again.",
     "supermixerIsWorkingOnTheStack": "Supermixer is working on the stack.",
     "startThisStack": "start this stack",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "changingDatabasePassword": "Changing the database password…"
   },
   "upgrade": {
     "supabaseDocker": "supabase/docker @ {{short}}",

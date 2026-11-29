@@ -130,7 +130,7 @@ Once, on a new server:
    - `curl -sS -o /dev/null -w '%{http_code}\n' https://supermixer.example.com:<api port>/` prints a status code
      (any), not a certificate error;
    - `psql "postgresql://postgres.<ref>@supermixer.example.com:<db port>/postgres?sslmode=verify-full&sslrootcert=system"`
-     connects (psql 16 or later);
+     connects (psql 16 or later), with the password from Database › Settings › Reveal;
    - the same with `sslmode=disable` is refused.
 4. From another computer, `nmap -Pn -p 1-65535 supermixer.example.com` shows only 22, 80, 443 and the stack's
    three ports.

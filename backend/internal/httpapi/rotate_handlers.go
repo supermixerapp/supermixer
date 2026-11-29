@@ -61,6 +61,18 @@ func (h *handlers) RotateStackKeys(ctx context.Context, req api.RotateStackKeysR
 	return api.RotateStackKeys202JSONResponse(out), nil
 }
 
+// recordRotations notes when keys were replaced, and clears the advice to
+// rotate once every key it asks for is new (answeringRotations).
+func (h *handlers) recordRotations(ctx context.Context, p db.Project, keys []string, started time.Time, log io.Writer) {
+	q := h.deps.Store.Queries
+	if err := q.RecordKeyRotations(ctx, db.RecordKeyRotationsParams{ProjectID: p.ID, Keys: keys, StartedAt: started}); err != nil {
+		fmt.Fprintf(log, "\ncouldn't record the rotation: %v\n", err)
+	} else if _, err := q.ClearAnsweredRotationAdvisories(ctx,
+		db.ClearAnsweredRotationAdvisoriesParams{ProjectID: p.ID, Required: answeringRotations}); err != nil {
+		fmt.Fprintf(log, "\ncouldn't clear the advice to rotate: %v\n", err)
+	}
+}
+
 // rotateKeys writes new values to the stack's .env and Supermixer's copy of
 // its keys, then, if it runs, brings it up so Compose recreates the services
 // whose settings changed (and functions_user gets its new password).
@@ -93,13 +105,7 @@ func (h *handlers) rotateKeys(ctx context.Context, p db.Project, which []provisi
 	for i, r := range which {
 		keys[i] = string(r)
 	}
-	q := h.deps.Store.Queries
-	if err := q.RecordKeyRotations(context.WithoutCancel(ctx), db.RecordKeyRotationsParams{ProjectID: p.ID, Keys: keys, StartedAt: started}); err != nil {
-		fmt.Fprintf(log, "\ncouldn't record the rotation: %v\n", err)
-	} else if _, err := q.ClearAnsweredRotationAdvisories(context.WithoutCancel(ctx),
-		db.ClearAnsweredRotationAdvisoriesParams{ProjectID: p.ID, Required: answeringRotations}); err != nil {
-		fmt.Fprintf(log, "\ncouldn't clear the advice to rotate: %v\n", err)
-	}
+	h.recordRotations(context.WithoutCancel(ctx), p, keys, started, log)
 	if !running {
 		fmt.Fprintf(log, "the stack is paused; it starts with the new keys\n")
 		return nil

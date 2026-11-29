@@ -453,7 +453,7 @@ func (h *handlers) RestoreBackupToNewProject(ctx context.Context, req api.Restor
 			return nil, err
 		}
 	}
-	out, err := h.createStack(ctx, org, req.Body.Name,
+	out, err := h.createStack(ctx, org, req.Body.Name, "",
 		map[string]any{"restored_from": map[string]any{"project": p.Ref, "backup": b.ID}},
 		func(dir string) error {
 			b := b

@@ -27,6 +27,7 @@ export function ConfirmDialog({
   confirmText,
   variant = 'danger',
   loading,
+  disabled,
   onConfirm,
   children,
 }: {
@@ -38,6 +39,8 @@ export function ConfirmDialog({
   confirmText?: string
   variant?: 'danger' | 'primary' | 'warning'
   loading?: boolean
+  /** Keeps the confirm button disabled (e.g. a field in children isn't valid yet). */
+  disabled?: boolean
   onConfirm: () => void
   children?: ReactNode
 }) {
@@ -86,7 +89,7 @@ export function ConfirmDialog({
           </Button>
           <Button
             variant={variant}
-            disabled={!ready}
+            disabled={!ready || disabled}
             loading={loading}
             onClick={() => {
               onConfirm()

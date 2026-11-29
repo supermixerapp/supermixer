@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useState, type ReactNode } from 'react'
 
+import { RevealDatabasePassword } from '@/components/project/database-password'
 import { Button } from '@/components/ui/button'
 import { CodeBlock } from '@/components/ui/code-block'
 import { CopyField } from '@/components/ui/copy'
@@ -70,6 +71,19 @@ export function ConnectSheet({ project }: { project: Schemas['Project'] }) {
                   <CopyField value={project.database.user} />
                 </FormField>
               </div>
+              <FormField
+                label={t('project:connectSheet.password')}
+                description={
+                  project.stack ? (
+                    <Trans
+                      i18nKey="project:connectSheet.resetItInDatabaseSettings"
+                      components={{ a: <Link to="/project/$ref/database/settings" params={{ ref: project.ref }} onClick={() => setOpen(false)} className="text-foreground underline underline-offset-2" /> }}
+                    />
+                  ) : undefined
+                }
+              >
+                <RevealDatabasePassword project={project} />
+              </FormField>
             </TabsContent>
             <TabsContent value="app" className="flex flex-col gap-3">
               <p className="text-sm text-foreground-light">{t('project:connectSheet.installTheClientThenCreateIt')}</p>

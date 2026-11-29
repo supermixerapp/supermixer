@@ -409,6 +409,7 @@
     "host": "ホスト",
     "database": "データベース",
     "user": "ユーザー",
+    "password": "パスワード",
     "sslMode": "SSL モード",
     "server": "サーバー",
     "postgresVersion": "Postgres のバージョン",

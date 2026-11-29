@@ -32,7 +32,9 @@
     "justChangedYourPasswordAndIt": "¿Acabas de cambiar la contraseña y no funciona? Espera un minuto o dos.",
     "settingsInfrastructure": "Configuración › Infraestructura",
     "databaseRoles": "Base de datos › Roles",
-    "sqlEditor": "Editor SQL"
+    "sqlEditor": "Editor SQL",
+    "password": "Contraseña",
+    "resetItInDatabaseSettings": "¿La olvidaste? Restablécela en <a>Base de datos › Configuración</a>."
   },
   "apiKeyList": {
     "notConfiguredForThisProject": "No configurado para este proyecto.",
@@ -103,11 +105,36 @@
     "projectName": "Nombre del proyecto",
     "production": "Producción",
     "whatHappens": "Qué ocurre",
-    "everySecretIsGeneratedForThis": "Se genera cada secreto para este stack: contraseña de la base de datos, secreto JWT, claves de API y claves de cifrado.",
+    "everySecretIsGeneratedForThis": "Todos los demás secretos se generan para este stack: secreto JWT, claves de API, claves de cifrado y contraseñas internas de la base de datos.",
     "itGetsItsOwnPortsFor": "Recibe sus propios puertos para la API y Postgres, de los rangos configurados en este servidor.",
     "itRunsSupabaseSOfficialDocker": "Ejecuta la configuración oficial de Docker de Supabase en <span>{{slice}}</span>, con análisis de registros. El primer stack puede tardar varios minutos mientras se descargan las imágenes.",
     "cancel": "Cancelar",
     "createStack": "Crear stack"
+  },
+  "databasePassword": {
+    "databasePassword": "Contraseña de la base de datos",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "generate": "Generar",
+    "leaveItEmptyAndSupermixerMakesLater": "Déjala vacía y Supermixer crea una. Podrás verla después en Base de datos › Configuración.",
+    "leaveItEmptyAndSupermixerMakes": "Déjala vacía y Supermixer crea una.",
+    "onlyKeyboardCharacters": "Usa solo letras, dígitos, espacios y los símbolos de un teclado estándar.",
+    "atLeastCharacters": "Usa al menos {{min}} caracteres.",
+    "atMostCharacters": "Usa como máximo {{max}} caracteres.",
+    "strongPassword": "Contraseña segura.",
+    "couldBeStronger": "Podría ser más segura: usa 16 caracteres o más, mezclando letras, dígitos y símbolos.",
+    "reveal": "Mostrar",
+    "seeThisProjectSDatabasePassword": "ver la contraseña de la base de datos de este proyecto",
+    "changeThisProjectSDatabasePassword": "cambiar la contraseña de la base de datos de este proyecto",
+    "resetPassword": "Restablecer contraseña",
+    "resetTheDatabasePassword": "¿Restablecer la contraseña de la base de datos?",
+    "resetDescription": "La contraseña anterior deja de funcionar al instante. Las aplicaciones y herramientas que se conectan como {{user}} necesitan la nueva. Supermixer, Supabase Studio y las Edge Functions con acceso postgres pasan a la nueva por sí solos.",
+    "changingTheDatabasePassword": "Cambiando la contraseña de la base de datos",
+    "changing": "Cambiando…",
+    "loading": "Cargando",
+    "theStackIsBusyWaitFor": "El stack está ocupado; espera a que termine",
+    "startTheStackFirst": "Inicia primero el stack",
+    "connectedStackHint": "Supermixer se conecta con la contraseña de los <a>datos de conexión</a> de este proyecto. Para cambiarla, cámbiala primero donde se ejecuta el stack y luego en los datos de conexión."
   },
   "logDrains": {
     "httpEndpoint": "Endpoint HTTP",
@@ -205,7 +232,7 @@
     "dismissed": "Descartado",
     "theyCouldReadThisProjectS": "Podía leer las claves de este proyecto o desplegar Edge Functions que pueden hacerlo, así que quizá aún las tenga.",
     "alsoCheckTheProjectForAnything": "Revisa también el proyecto por si dejó algo: Asesores › Cambios compara la base de datos con una instantánea anterior.",
-    "rotateAtLeastTheSecretKey": "Rota al menos la clave secreta, el secreto JWT heredado y las claves de acceso S3 de Storage, juntos o uno a uno; este aviso desaparece cuando los tres son nuevos.",
+    "rotateAtLeastTheSecretKey": "Rota al menos la clave secreta, el secreto JWT heredado y las claves de acceso S3 de Storage, y restablece la contraseña de la base de datos en Base de datos › Configuración, juntos o uno a uno; este aviso desaparece cuando los cuatro son nuevos.",
     "rotateTheKeysWhereTheStack": "Rota las claves donde se ejecuta el stack, actualiza aquí la conexión de este proyecto y luego descarta este aviso.",
     "rotateThisProjectSKeys": "Rotar las claves de este proyecto",
     "rotateKeys": "Rotar claves",
@@ -218,7 +245,7 @@
     "stopping": "Deteniendo…",
     "restarting": "Reiniciando…",
     "deleting": "Eliminando…",
-    "updatingFunctions": "Actualizando funciones…",
+    "updating": "Actualizando…",
     "backingUp": "Haciendo copia de seguridad…",
     "restoring": "Restaurando…",
     "upgrading": "Actualizando…",
@@ -240,7 +267,8 @@
     "theLastOperationDidnTFinish": "La última operación no terminó. Lee la salida de abajo y vuelve a intentarlo.",
     "supermixerIsWorkingOnTheStack": "Supermixer está trabajando en el stack.",
     "startThisStack": "iniciar este stack",
-    "tryAgain": "Reintentar"
+    "tryAgain": "Reintentar",
+    "changingDatabasePassword": "Cambiando la contraseña de la base de datos…"
   },
   "upgrade": {
     "supabaseDocker": "supabase/docker @ {{short}}",

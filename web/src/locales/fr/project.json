@@ -32,7 +32,9 @@
     "justChangedYourPasswordAndIt": "Vous venez de changer votre mot de passe et il ne fonctionne pas ? Attendez une minute ou deux.",
     "settingsInfrastructure": "Paramètres › Infrastructure",
     "databaseRoles": "Base de données › Rôles",
-    "sqlEditor": "Éditeur SQL"
+    "sqlEditor": "Éditeur SQL",
+    "password": "Mot de passe",
+    "resetItInDatabaseSettings": "Oublié ? Réinitialisez-le dans <a>Base de données › Paramètres</a>."
   },
   "apiKeyList": {
     "notConfiguredForThisProject": "Non configuré pour ce projet.",
@@ -103,11 +105,36 @@
     "projectName": "Nom du projet",
     "production": "Production",
     "whatHappens": "Ce qui se passe",
-    "everySecretIsGeneratedForThis": "Chaque secret est généré pour ce stack : mot de passe de la base de données, secret JWT, clés d’API et clés de chiffrement.",
+    "everySecretIsGeneratedForThis": "Tous les autres secrets sont générés pour ce stack : secret JWT, clés d’API, clés de chiffrement et mots de passe internes de la base de données.",
     "itGetsItsOwnPortsFor": "Il reçoit ses propres ports pour l’API et Postgres, dans les plages configurées sur ce serveur.",
     "itRunsSupabaseSOfficialDocker": "Il exécute la configuration Docker officielle de Supabase en <span>{{slice}}</span>, avec l’analyse des journaux. Le premier stack peut prendre plusieurs minutes, le temps de télécharger les images.",
     "cancel": "Annuler",
     "createStack": "Créer le stack"
+  },
+  "databasePassword": {
+    "databasePassword": "Mot de passe de la base de données",
+    "show": "Afficher",
+    "hide": "Masquer",
+    "generate": "Générer",
+    "leaveItEmptyAndSupermixerMakesLater": "Laissez-le vide et Supermixer en crée un. Vous pourrez le voir ensuite dans Base de données › Paramètres.",
+    "leaveItEmptyAndSupermixerMakes": "Laissez-le vide et Supermixer en crée un.",
+    "onlyKeyboardCharacters": "Utilisez uniquement des lettres, des chiffres, des espaces et les symboles d’un clavier standard.",
+    "atLeastCharacters": "Utilisez au moins {{min}} caractères.",
+    "atMostCharacters": "Utilisez au plus {{max}} caractères.",
+    "strongPassword": "Mot de passe robuste.",
+    "couldBeStronger": "Pourrait être plus robuste : utilisez 16 caractères ou plus, en mêlant lettres, chiffres et symboles.",
+    "reveal": "Afficher",
+    "seeThisProjectSDatabasePassword": "voir le mot de passe de la base de données de ce projet",
+    "changeThisProjectSDatabasePassword": "changer le mot de passe de la base de données de ce projet",
+    "resetPassword": "Réinitialiser le mot de passe",
+    "resetTheDatabasePassword": "Réinitialiser le mot de passe de la base de données ?",
+    "resetDescription": "L’ancien mot de passe cesse aussitôt de fonctionner. Les applications et outils qui se connectent en tant que {{user}} ont besoin du nouveau. Supermixer, Supabase Studio et les Edge Functions ayant l’accès postgres passent au nouveau d’eux-mêmes.",
+    "changingTheDatabasePassword": "Changement du mot de passe de la base de données",
+    "changing": "Changement…",
+    "loading": "Chargement",
+    "theStackIsBusyWaitFor": "Le stack est occupé ; attendez qu’il ait terminé",
+    "startTheStackFirst": "Démarrez d’abord le stack",
+    "connectedStackHint": "Supermixer se connecte avec le mot de passe des <a>détails de connexion</a> de ce projet. Pour le changer, changez-le d’abord là où le stack s’exécute, puis dans les détails de connexion."
   },
   "logDrains": {
     "httpEndpoint": "Point de terminaison HTTP",
@@ -205,7 +232,7 @@
     "dismissed": "Ignoré",
     "theyCouldReadThisProjectS": "Cette personne pouvait lire les clés de ce projet, ou déployer des Edge Functions qui le peuvent : elle les a peut-être encore.",
     "alsoCheckTheProjectForAnything": "Vérifiez aussi le projet pour tout ce qu’elle aurait pu laisser : Conseillers › Modifications compare la base de données avec un instantané d’avant.",
-    "rotateAtLeastTheSecretKey": "Renouvelez au moins la clé secrète, l’ancien secret JWT et les clés d’accès S3 de Storage, ensemble ou un par un ; cet avis disparaît quand les trois sont nouveaux.",
+    "rotateAtLeastTheSecretKey": "Renouvelez au moins la clé secrète, l’ancien secret JWT et les clés d’accès S3 de Storage, et réinitialisez le mot de passe de la base de données dans Base de données › Paramètres, ensemble ou un par un ; cet avis disparaît quand les quatre sont nouveaux.",
     "rotateTheKeysWhereTheStack": "Renouvelez les clés là où le stack s’exécute, mettez à jour la connexion de ce projet ici, puis ignorez cet avis.",
     "rotateThisProjectSKeys": "Renouveler les clés de ce projet",
     "rotateKeys": "Renouveler les clés",
@@ -218,7 +245,7 @@
     "stopping": "Arrêt…",
     "restarting": "Redémarrage…",
     "deleting": "Suppression…",
-    "updatingFunctions": "Mise à jour des fonctions…",
+    "updating": "Mise à jour…",
     "backingUp": "Sauvegarde…",
     "restoring": "Restauration…",
     "upgrading": "Mise à niveau…",
@@ -240,7 +267,8 @@
     "theLastOperationDidnTFinish": "La dernière opération ne s’est pas terminée. Lisez la sortie ci-dessous, puis réessayez.",
     "supermixerIsWorkingOnTheStack": "Supermixer travaille sur le stack.",
     "startThisStack": "démarrer ce stack",
-    "tryAgain": "Réessayer"
+    "tryAgain": "Réessayer",
+    "changingDatabasePassword": "Changement du mot de passe de la base de données…"
   },
   "upgrade": {
     "supabaseDocker": "supabase/docker @ {{short}}",

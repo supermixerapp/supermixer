@@ -423,6 +423,7 @@
     "host": "Hôte",
     "database": "Base de données",
     "user": "Utilisateur",
+    "password": "Mot de passe",
     "sslMode": "Mode SSL",
     "server": "Serveur",
     "postgresVersion": "Version de Postgres",

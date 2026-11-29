@@ -106,6 +106,7 @@ var chatPhrases = map[string]string{
 	"project.backup_downloaded":         "{actor} downloaded a backup of project {target}",
 	"project.keys_rotated":              "{actor} rotated keys of project {target}",
 	"project.secrets_revealed":          "{actor} viewed secrets of project {target}",
+	"project.database_password_reset":   "{actor} changed the database password of project {target}",
 	"project.rotation_advice_dismissed": "{actor} dismissed the key rotation advice for project {target}",
 	"project.snapshot_taken":            "{actor} took an Advisors snapshot of project {target}",
 	"project.function_deployed":         "{actor} deployed an Edge Function to project {target}",
@@ -140,15 +141,16 @@ var chatPhrases = map[string]string{
 
 // operationWords names a stack operation at the start of a sentence.
 var operationWords = map[string]string{
-	"backing_up":    "Backing up",
-	"deleting":      "Deleting",
-	"restarting":    "Restarting",
-	"restoring":     "Restoring",
-	"rotating_keys": "Rotating keys of",
-	"starting":      "Starting",
-	"stopping":      "Stopping",
-	"updating":      "Updating",
-	"upgrading":     "Upgrading",
+	"backing_up":                 "Backing up",
+	"changing_database_password": "Changing the database password of",
+	"deleting":                   "Deleting",
+	"restarting":                 "Restarting",
+	"restoring":                  "Restoring",
+	"rotating_keys":              "Rotating keys of",
+	"starting":                   "Starting",
+	"stopping":                   "Stopping",
+	"updating":                   "Updating",
+	"upgrading":                  "Upgrading",
 }
 
 // toChatMessage says an event in words. publicURL is where people reach

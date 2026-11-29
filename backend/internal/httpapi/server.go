@@ -295,6 +295,8 @@ func (h *handlers) backgroundWork(ctx context.Context) {
 		go func() { defer wg.Done(); f(ctx) }()
 	}
 	h.syncManagedRows(ctx) // before anything uses the addresses
+	// Before the others: they skip a stack that's busy, as this makes it.
+	h.applyDatabaseSetup(ctx)
 	run(h.watchStacks)
 	run(h.applyStudio)
 	run(h.applyTLS)
