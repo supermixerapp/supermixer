@@ -24,6 +24,7 @@ import { t, Trans } from '@/lib/i18n'
 function SwitcherShell({
   href,
   label,
+  shortLabel,
   leading,
   ariaLabel,
   children,
@@ -32,6 +33,8 @@ function SwitcherShell({
 }: {
   href: string
   label: ReactNode
+  /** Shown instead of label on phones, where there's no room for names. */
+  shortLabel: string
   leading?: ReactNode
   ariaLabel: string
   children: ReactNode
@@ -43,6 +46,7 @@ function SwitcherShell({
       <div className="flex shrink-0 items-center">
         <Link to={href} className="flex shrink-0 items-center gap-2 text-sm">
           {leading}
+          <span className="text-foreground md:hidden">{shortLabel}</span>
           <span className="hidden truncate text-foreground md:block md:max-w-32 lg:max-w-none">{label}</span>
         </Link>
         <PopoverTrigger asChild>
@@ -78,6 +82,7 @@ export function OrganizationSwitcher() {
       <SwitcherShell
         href={`/org/${selected.slug}`}
         label={selected.name}
+        shortLabel={t('common:switchers.orgs')}
         leading={<ProjectsIcon size={14} className="text-foreground-lighter" />}
         ariaLabel={t('common:switchers.showOrganizations')}
         open={open}
@@ -143,6 +148,7 @@ export function ProjectSwitcher() {
     <SwitcherShell
       href={`/project/${selected.ref}`}
       label={selected.name}
+      shortLabel={t('common:switchers.projects')}
       ariaLabel={t('common:switchers.showProjects')}
       open={open}
       onOpenChange={setOpen}

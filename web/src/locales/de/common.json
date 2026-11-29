@@ -105,6 +105,10 @@
     "collapsed": "Eingeklappt",
     "expandOnHover": "Beim Überfahren ausklappen"
   },
+  "mobileNav": {
+    "openMenu": "Menü öffnen",
+    "menu": "Menü"
+  },
   "switchers": {
     "findOrganization": "Organisation suchen…",
     "noOrganizationsFound": "Keine Organisationen gefunden",
@@ -115,7 +119,9 @@
     "noProjectsFound": "Keine Projekte gefunden",
     "allProjects": "Alle Projekte",
     "newProject": "<addicon/>Neues Projekt",
-    "showOrganizations": "Organisationen anzeigen"
+    "showOrganizations": "Organisationen anzeigen",
+    "orgs": "Orgs",
+    "projects": "Projekte"
   },
   "themeSync": {
     "couldnTSaveYourTheme": "Ihr Design konnte nicht gespeichert werden: {{value}}"

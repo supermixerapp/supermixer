@@ -105,6 +105,10 @@
     "collapsed": "折りたたみ",
     "expandOnHover": "ホバーで展開"
   },
+  "mobileNav": {
+    "openMenu": "メニューを開く",
+    "menu": "メニュー"
+  },
   "switchers": {
     "findOrganization": "組織を検索…",
     "noOrganizationsFound": "組織が見つかりません",
@@ -115,7 +119,9 @@
     "noProjectsFound": "プロジェクトが見つかりません",
     "allProjects": "すべてのプロジェクト",
     "newProject": "<addicon/>新しいプロジェクト",
-    "showOrganizations": "組織を表示"
+    "showOrganizations": "組織を表示",
+    "orgs": "組織",
+    "projects": "プロジェクト"
   },
   "themeSync": {
     "couldnTSaveYourTheme": "テーマを保存できませんでした: {{value}}"

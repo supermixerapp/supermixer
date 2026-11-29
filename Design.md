@@ -291,6 +291,7 @@ Larger buttons get proportionally rounder corners: `radius-md × (1 + (h/26 − 
 | Team | Users | `groups` |
 | Usage | ChartArea | `data_usage` |
 | Sidebar control | PanelLeftDashed | `view_sidebar` |
+| Mobile menu | Menu | `menu` |
 | Switcher trigger | ChevronsUpDown | `unfold_more` |
 | Select chevron | ChevronDown | `expand_more` |
 | Search | Search | `search` |

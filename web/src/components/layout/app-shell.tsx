@@ -6,20 +6,23 @@ import { useProfile } from '@/lib/api/hooks'
 
 import { GlobalNotice } from './global-notice'
 import { LayoutHeader } from './layout-header'
+import { MobileNavProvider } from './mobile-nav'
 import { Trans } from '@/lib/i18n'
 
 /** Header across the top; optional icon rail and content below (Studio's layout). */
 export function AppShell({ sidebar, title, children }: { sidebar?: ReactNode; title?: string; children: ReactNode }) {
   return (
-    <div className="flex h-full flex-col">
-      <GlobalNotice />
-      <DefaultPasswordBanner />
-      <LayoutHeader title={title} />
-      <div className="flex min-h-0 flex-1">
-        {sidebar}
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden">{children}</main>
+    <MobileNavProvider>
+      <div className="flex h-full flex-col">
+        <GlobalNotice />
+        <DefaultPasswordBanner />
+        <LayoutHeader title={title} />
+        <div className="flex min-h-0 flex-1">
+          {sidebar}
+          <main className="flex min-w-0 flex-1 flex-col overflow-hidden">{children}</main>
+        </div>
       </div>
-    </div>
+    </MobileNavProvider>
   )
 }
 

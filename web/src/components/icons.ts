@@ -24,6 +24,7 @@ import ProjectsIconSvg from '@material-design-icons/svg/two-tone/widgets.svg?rea
 import TeamIconSvg from '@material-design-icons/svg/two-tone/groups.svg?react'
 import UsageIconSvg from '@material-design-icons/svg/two-tone/data_usage.svg?react'
 import SidebarIconSvg from '@material-design-icons/svg/two-tone/view_sidebar.svg?react'
+import MenuIconSvg from '@material-design-icons/svg/two-tone/menu.svg?react'
 import SearchIconSvg from '@material-design-icons/svg/two-tone/search.svg?react'
 import HelpIconSvg from '@material-design-icons/svg/two-tone/help_outline.svg?react'
 import AccountIconSvg from '@material-design-icons/svg/two-tone/account_circle.svg?react'
@@ -134,6 +135,8 @@ export const TeamIcon = createIcon(TeamIconSvg, 'groups')
 export const UsageIcon = createIcon(UsageIconSvg, 'data_usage')
 /** Sidebar control (`view_sidebar`) */
 export const SidebarIcon = createIcon(SidebarIconSvg, 'view_sidebar')
+/** Mobile menu button (`menu`) */
+export const MenuIcon = createIcon(MenuIconSvg, 'menu')
 /** Search (`search`) */
 export const SearchIcon = createIcon(SearchIconSvg, 'search')
 /** Help (`help_outline`) */

@@ -105,6 +105,10 @@
     "collapsed": "Contraída",
     "expandOnHover": "Expandir al pasar el cursor"
   },
+  "mobileNav": {
+    "openMenu": "Abrir el menú",
+    "menu": "Menú"
+  },
   "switchers": {
     "findOrganization": "Buscar organización…",
     "noOrganizationsFound": "No se encontraron organizaciones",
@@ -115,7 +119,9 @@
     "noProjectsFound": "No se encontraron proyectos",
     "allProjects": "Todos los proyectos",
     "newProject": "<addicon/>Nuevo proyecto",
-    "showOrganizations": "Mostrar organizaciones"
+    "showOrganizations": "Mostrar organizaciones",
+    "orgs": "Orgs",
+    "projects": "Proyectos"
   },
   "themeSync": {
     "couldnTSaveYourTheme": "No se pudo guardar tu tema: {{value}}"

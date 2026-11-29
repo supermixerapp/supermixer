@@ -15,6 +15,7 @@ import { ConnectSheet } from '@/components/project/connect-sheet'
 import { CommandMenuTrigger } from './command-menu'
 import { OrganizationSwitcher, ProjectSwitcher } from './switchers'
 import { LanguageMenu } from './language-menu'
+import { MobileNavButton } from './mobile-nav'
 import { UserDropdown } from './user-dropdown'
 import { t } from '@/lib/i18n'
 
@@ -49,7 +50,8 @@ export function HomeLink() {
           className="flex shrink-0 items-center justify-center gap-1.5 rounded-sm text-primary focus-ring"
         >
           <AppIcon size={22} />
-          <span className="font-heading text-[15px] font-semibold tracking-tight text-foreground">Supermixer</span>
+          {/* Just the mark on phones, where the header has no room for the name. */}
+          <span className="hidden font-heading text-[15px] font-semibold tracking-tight text-foreground sm:inline">Supermixer</span>
           <span className="sr-only">{t('common:layoutHeader.backToOrganizationHome')}</span>
         </Link>
       </TooltipTrigger>
@@ -64,10 +66,12 @@ export function LayoutHeader({ title }: { title?: string }) {
 
   return (
     <header className="flex h-12 shrink-0 items-center border-b">
-      <div className="flex h-full flex-1 items-center justify-between gap-x-8 overflow-x-auto pr-3 pl-4">
-        <div className="flex items-center text-sm">
+      <div className="flex h-full min-w-0 flex-1 items-center justify-between gap-x-3 pr-3 pl-4 md:gap-x-8">
+        {/* If the left side still doesn't fit, it scrolls; search and the account menu stay in view. */}
+        <div className="no-scrollbar flex min-w-0 items-center overflow-x-auto text-sm">
+          <MobileNavButton />
           <HomeLink />
-          <div className="flex items-center md:pl-2">
+          <div className="flex items-center pl-4 md:pl-2">
             {org && (
               <>
                 <LayoutHeaderDivider className="hidden md:block" />
@@ -91,7 +95,7 @@ export function LayoutHeader({ title }: { title?: string }) {
             )}
           </div>
         </div>
-        <div className="flex items-center gap-x-2">
+        <div className="flex shrink-0 items-center gap-x-2">
           <CommandMenuTrigger />
           <LanguageMenu saveToAccount />
           <UserDropdown />

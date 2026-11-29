@@ -105,6 +105,10 @@
     "collapsed": "Collapsed",
     "expandOnHover": "Expand on hover"
   },
+  "mobileNav": {
+    "openMenu": "Open menu",
+    "menu": "Menu"
+  },
   "switchers": {
     "findOrganization": "Find organization...",
     "noOrganizationsFound": "No organizations found",
@@ -115,7 +119,9 @@
     "noProjectsFound": "No projects found",
     "allProjects": "All Projects",
     "newProject": "<addicon/>New project",
-    "showOrganizations": "Show organizations"
+    "showOrganizations": "Show organizations",
+    "orgs": "Orgs",
+    "projects": "Projects"
   },
   "themeSync": {
     "couldnTSaveYourTheme": "Couldn't save your theme: {{value}}"

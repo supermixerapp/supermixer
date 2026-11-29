@@ -105,6 +105,10 @@
     "collapsed": "Réduite",
     "expandOnHover": "Déployer au survol"
   },
+  "mobileNav": {
+    "openMenu": "Ouvrir le menu",
+    "menu": "Menu"
+  },
   "switchers": {
     "findOrganization": "Rechercher une organisation…",
     "noOrganizationsFound": "Aucune organisation trouvée",
@@ -115,7 +119,9 @@
     "noProjectsFound": "Aucun projet trouvé",
     "allProjects": "Tous les projets",
     "newProject": "<addicon/>Nouveau projet",
-    "showOrganizations": "Afficher les organisations"
+    "showOrganizations": "Afficher les organisations",
+    "orgs": "Orgs",
+    "projects": "Projets"
   },
   "themeSync": {
     "couldnTSaveYourTheme": "Impossible d’enregistrer votre thème : {{value}}"
