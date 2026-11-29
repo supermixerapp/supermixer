@@ -31,7 +31,7 @@ function AccountAuditPage() {
   const logs = useInfiniteQuery(myAuditQuery)
   const entries = logs.data?.pages.flatMap((p) => p.entries) ?? []
   return (
-    <AccountLayout title={t('account:audit.auditLogs')}>
+    <AccountLayout title={t('account:audit.auditLogs')} size="large">
       <p className="-mt-4 mb-6 text-sm text-foreground-light">
         {t('account:audit.whatYouDidInAnyOrganization')}
       </p>
@@ -68,7 +68,7 @@ function AccountAuditPage() {
                     <TableCell>
                       <span className="text-foreground">{e.target_name || e.target_id}</span>
                       {Object.keys(e.metadata).length > 0 && (
-                        <span className="block max-w-xs truncate font-mono text-[11px] text-foreground-lighter">
+                        <span className="block max-w-md truncate font-mono text-[11px] text-foreground-lighter">
                           {JSON.stringify(e.metadata)}
                         </span>
                       )}

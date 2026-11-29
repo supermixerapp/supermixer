@@ -14,8 +14,19 @@ const LINKS = localized(() => [
   { label: t('common:accountLayout.auditLogs'), to: '/account/audit' },
 ])
 
-/** Account settings pages: the menu, a header and a narrow column. */
-export function AccountLayout({ title, children }: { title: string; children: ReactNode }) {
+/**
+ * Account settings pages: the menu, a header and a narrow column; size
+ * "large" (the instance admin console's width) for wide tables.
+ */
+export function AccountLayout({
+  title,
+  size = 'small',
+  children,
+}: {
+  title: string
+  size?: 'small' | 'large'
+  children: ReactNode
+}) {
   const { pathname } = useLocation()
   return (
     <AppShell title={t('common:accountLayout.account')}>
@@ -27,8 +38,8 @@ export function AccountLayout({ title, children }: { title: string; children: Re
           />
         }
       >
-        <PageHeader title={title} size="small" />
-        <PageContainer size="small" className="flex flex-col gap-10 pb-16">
+        <PageHeader title={title} size={size} />
+        <PageContainer size={size} className="flex flex-col gap-10 pb-16">
           {children}
         </PageContainer>
       </WithProductMenu>
