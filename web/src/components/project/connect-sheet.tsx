@@ -15,7 +15,7 @@ import { apiKeysQuery } from '@/lib/api/queries'
 import { ident } from '@/lib/pg/sql'
 import { t, Trans } from '@/lib/i18n'
 
-/** Studio's "Connect" sheet: connection string, app snippets, env vars, psql. */
+/** Studio's "Connect" sheet: connection string, app snippets, env vars, a login of your own. */
 export function ConnectSheet({ project }: { project: Schemas['Project'] }) {
   const [open, setOpen] = useState(false)
   const keys = useQuery({ ...apiKeysQuery(project.ref), enabled: open })
@@ -40,7 +40,7 @@ export function ConnectSheet({ project }: { project: Schemas['Project'] }) {
               <TabsTrigger value="direct">{t('project:connectSheet.connectionString')}</TabsTrigger>
               <TabsTrigger value="app">{t('project:connectSheet.appFrameworks')}</TabsTrigger>
               <TabsTrigger value="env">{t('project:connectSheet.environmentVariables')}</TabsTrigger>
-              <TabsTrigger value="psql">{t('project:connectSheet.connectWithPsql')}</TabsTrigger>
+              <TabsTrigger value="login">{t('project:connectSheet.makeALogin')}</TabsTrigger>
             </TabsList>
             <TabsContent value="direct" className="flex flex-col gap-4">
               <FormField
@@ -104,8 +104,8 @@ const supabase = createClient(
               </p>
               <CodeBlock code={`SUPABASE_URL=${project.api_url}\n${keyVar}=${publicKey}`} />
             </TabsContent>
-            <TabsContent value="psql">
-              <PsqlSteps project={project} onNavigate={() => setOpen(false)} />
+            <TabsContent value="login">
+              <LoginSteps project={project} onNavigate={() => setOpen(false)} />
             </TabsContent>
           </Tabs>
         </SheetSection>
@@ -133,10 +133,11 @@ function TrustNote() {
 }
 
 /**
- * Connect with psql: make a login of your own, let it read the tables, and
- * connect. The commands fill in the login's name as it's typed.
+ * A login of your own that can read the tables (for someone who shouldn't
+ * have the database password), and connecting with it in psql. The commands
+ * fill in the login's name as it's typed.
  */
-function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNavigate: () => void }) {
+function LoginSteps({ project, onNavigate }: { project: Schemas['Project']; onNavigate: () => void }) {
   const [name, setName] = useState('')
   const login = name.trim() || 'my_login'
   const db = project.database
@@ -164,7 +165,7 @@ function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNav
 
   return (
     <div className="flex flex-col gap-4 text-sm text-foreground-light">
-      <p>{t('project:connectSheet.psqlIsPostgresSOwnCommand')}</p>
+      <p>{t('project:connectSheet.makeALoginIntro')}</p>
       {paused && <p><Trans i18nKey="project:connectSheet.thisProjectIsPausedStartIt" components={{ a: link('/project/$ref/settings/infrastructure', t('project:connectSheet.settingsInfrastructure')) }} /></p>}
       <ol className="flex list-decimal flex-col gap-5 pl-5 marker:text-foreground-lighter">
         <li className={step}>
@@ -195,7 +196,7 @@ function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNav
           <CodeBlock code={`psql "${url}"`} />
           {db.sslrootcert === 'system' && (
             <p>
-              <Trans i18nKey="project:connectSheet.ifPsqlSaysSslrootcertSystemIsn" components={{ code: <code className="font-mono text-xs text-foreground" />, code2: <code className="font-mono text-xs text-foreground" />, code3: <code className="font-mono text-xs text-foreground" />, code4: <code className="font-mono text-xs text-foreground" /> }} />
+              <Trans i18nKey="project:connectSheet.ifPsqlSaysSslrootcertSystemIsn" components={{ code: <code className="font-mono text-xs text-foreground" />, code2: <code className="font-mono text-xs text-foreground" />, code3: <code className="font-mono text-xs text-foreground" /> }} />
             </p>
           )}
           {suffix && (
@@ -204,13 +205,7 @@ function PsqlSteps({ project, onNavigate }: { project: Schemas['Project']; onNav
             </p>
           )}
         </li>
-        <li className={step}>
-          <p>
-            <Trans i18nKey="project:connectSheet.checkItWorkedTypeSelectCurrent" components={{ span: <span className={lead} />, code: <code className="font-mono text-xs text-foreground" /> }} />
-          </p>
-        </li>
       </ol>
-      {suffix && <p className="text-xs text-foreground-lighter">{t('project:connectSheet.justChangedYourPasswordAndIt')}</p>}
     </div>
   )
 }

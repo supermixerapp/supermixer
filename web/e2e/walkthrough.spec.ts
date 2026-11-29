@@ -133,10 +133,10 @@ test('the first admin sets up an organization, a project and a Read-only member'
     ref = new URL(page.url()).pathname.split('/')[2]
   })
 
-  await test.step('Connect explains psql, with the login typed into its commands', async () => {
+  await test.step('Connect explains making a login, with its name typed into the commands', async () => {
     await page.getByRole('button', { name: 'Connect', exact: true }).click()
     const sheet = page.getByRole('dialog')
-    await sheet.getByRole('tab', { name: 'Connect with psql' }).click()
+    await sheet.getByRole('tab', { name: 'Make a login' }).click()
     await sheet.getByLabel("Your login's name").fill('reader')
     await expect(sheet.getByText('grant select on all tables in schema public to "reader";')).toBeVisible()
     await expect(sheet.getByText(/^psql "postgresql:\/\/reader(\.[a-z0-9-]+)?@/)).toBeVisible()
