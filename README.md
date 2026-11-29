@@ -54,7 +54,7 @@ To try it on one machine from this repository:
 2. **Start it.** `make app` runs Supermixer and its Postgres in containers, on port 8080. Use `make app-stacks` instead if Supermixer should create Supabase stacks itself (see [Creating stacks](#creating-stacks)); that needs Docker Compose 2.24 or later on the server.
 3. **Sign in** as `admin`, with the one-time password Supermixer prints in its log on first start. You choose a new password before anything else.
 
-After changing `.env.toml`, restart Supermixer for it to take effect: `docker compose -f deploy/docker-compose.yml restart supermixer`. For several replicas or Kubernetes, see [Running in production](#running-in-production).
+After changing `.env.toml`, restart Supermixer for it to take effect: `docker compose -f deploy/docker-compose.yml restart supermixer`. For several replicas, see [Running in production](#running-in-production).
 
 ### Supabase Studio in created stacks
 
@@ -134,7 +134,7 @@ That's room for 256 networks. Then restart Docker with `sudo systemctl restart d
 | `make mail` | Mailpit, for trying email ([Email](#email)) |
 | `make sso` | Dex, for trying single sign-on ([Single sign-on](#single-sign-on)) |
 | `make env` | Creates `.env.toml` with a fresh encryption key, if it doesn't exist (`make setup` does this too) |
-| `make image` / `make helm-lint` | Build the container image; check the Helm chart ([Kubernetes](#kubernetes)) |
+| `make image` | Build the container image |
 
 ## Languages
 
@@ -189,7 +189,7 @@ agree_tos = true
 
 With Docker, `SUPERMIXER_HTTP_PORT=80 SUPERMIXER_HTTPS_PORT=443 make app` publishes the ports Let's Encrypt needs; its account and certificates live in `.acme/`, a private folder `make app` creates.
 
-**Supermixer itself.** With `https_listen`, Supermixer serves HTTPS there (TLS 1.2 or later, HTTP/2), and its plain `listen` port only redirects to `public_url`, answers Let's Encrypt's checks, and serves `/api/v1/health` for probes. Behind a proxy or Kubernetes Ingress that ends TLS instead, leave `https_listen` empty and set `trust_proxy = true`: Supermixer then redirects requests the proxy says came over plain HTTP, and treats the rest as secure. Either way, sign-in cookies are marked `Secure`.
+**Supermixer itself.** With `https_listen`, Supermixer serves HTTPS there (TLS 1.2 or later, HTTP/2), and its plain `listen` port only redirects to `public_url`, answers Let's Encrypt's checks, and serves `/api/v1/health` for probes. Behind a proxy that ends TLS instead, leave `https_listen` empty and set `trust_proxy = true`: Supermixer then redirects requests the proxy says came over plain HTTP, and treats the rest as secure. Either way, sign-in cookies are marked `Secure`.
 
 **HSTS** tells browsers to use only HTTPS for Supermixer's host name, for `server.hsts_max_age` (a year by default). It's sent only over HTTPS, never for an IP address or `localhost`, and not while any project on the same host name is still reached over plain HTTP, since browsers apply it to every port of the host (**Instance › Overview › Certificate** says when it's held back). To turn TLS off later, first set `hsts_max_age = "0s"` and keep HTTPS on for as long as it was, or browsers that remember it can't reach Supermixer.
 
@@ -377,20 +377,9 @@ Supermixer keeps everything in its PostgreSQL database (sessions, sign-in challe
 
 Two things are per replica: the sign-in rate limits (so N replicas allow up to N times as many attempts; put a rate limit in front as well if that matters), and creating stacks, which runs `docker compose` on the replica's own Docker host, so with provisioning on, run one replica.
 
-### Kubernetes
-
-`deploy/helm/supermixer` is a Helm chart: two replicas by default, the settings in a Secret, readiness on `/api/v1/health`, a PodDisruptionBudget, an optional Ingress and a ServiceMonitor for the Prometheus Operator. Build the image (`make image IMAGE=registry.example.com/supermixer`) and push it, then
-
-```sh
-helm install supermixer deploy/helm/supermixer \
-  --set image.repository=registry.example.com/supermixer --set-file config=prod.env.toml
-```
-
-Provisioning isn't supported there; register existing stacks instead. TLS ends at the Ingress (with cert-manager, say); the chart's settings set `trust_proxy = true` so Supermixer can tell HTTPS requests from plain ones. Leave `[tls]` off with replicas.
-
 ### Metrics
 
-With `[metrics] listen = "127.0.0.1:9100"` (or `":9100"` in a pod), Prometheus metrics are at `/metrics` on that address, which isn't authenticated:
+With `[metrics] listen = "127.0.0.1:9100"` (or `":9100"` in a container), Prometheus metrics are at `/metrics` on that address, which isn't authenticated:
 
 | Metric | |
 |---|---|
@@ -415,7 +404,7 @@ Counters are per replica; the database-backed gauges are the same on every repli
 | `api/openapi.yaml` | REST contract. Go handlers and the TypeScript client are generated from it. |
 | `backend/` | Go server: chi, pgx, sqlc, goose; `cmd/supermixer` is the server and `cmd/mixer` the link test. Under `internal/`: `httpapi` (the API), `store` (database, migrations and queries), `auth`, `rbac` (roles), `secrets` (encrypting stack credentials), `stack` (talking to a project's stack), `provision` (creating and changing stacks), `advisors`, `mail`, `metrics`, `theme` (brand palette), `config`, `tlscert` (the certificate: files or ACME) and `bootstrap` (the first admin). |
 | `web/` | React 19 + Vite + TanStack Router/Query + Tailwind v4, with components ported from Supabase's UI library. Translations are in `web/src/locales/` ([Languages](#languages)). End-to-end tests and their screenshots are in `web/e2e/`. |
-| `deploy/` | The production install (`production/`: compose file, certbot hook), nginx and systemd configs, Docker Compose for trying Supermixer and its database (`docker-compose.provisioning.yml` for creating stacks), the Helm chart (`helm/`), the dev Supabase stack (`dev-stacks/`), Dex (`dev-sso/`) and a dev CA (`dev-tls/`). |
+| `deploy/` | The production install (`production/`: compose file, certbot hook), nginx and systemd configs, Docker Compose for trying Supermixer and its database (`docker-compose.provisioning.yml` for creating stacks), the dev Supabase stack (`dev-stacks/`), Dex (`dev-sso/`) and a dev CA (`dev-tls/`). |
 
 ## License
 
