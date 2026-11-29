@@ -80,6 +80,9 @@ sudoedit /etc/nginx/conf.d/supermixer.conf     # replace supermixer.example.com
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
+It compresses responses with gzip. For Brotli, which compresses better, see the comments in the file: it needs nginx's
+brotli module.
+
 ### 6. Sign in
 
 Open `https://supermixer.example.com`, sign in as `admin` with the one-time password and choose a new one.
