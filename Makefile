@@ -1,6 +1,6 @@
 # Supermixer developer tasks. Run `make help` for a list.
 SHELL := /bin/bash
-VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.2.2-dev)
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.2.3-dev)
 SQLC_IMAGE := sqlc/sqlc:1.29.0
 COMPOSE := docker compose -f deploy/docker-compose.yml
 
