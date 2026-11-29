@@ -19,6 +19,7 @@ import {
 } from '@/components/icons'
 import type { Icon } from '@/components/icon'
 import { CommandMenuTrigger } from '@/components/layout/command-menu'
+import { GetItOnGitHub, GitHubIconLink, GITHUB_URL } from '@/components/layout/github-link'
 import { GlobalNotice } from '@/components/layout/global-notice'
 import { ThemeSync } from '@/components/layout/theme-sync'
 import { LanguageMenu, LanguageSync } from '@/components/layout/language-menu'
@@ -64,8 +65,16 @@ const FEATURES = localized((): { icon: Icon; title: string; text: string }[] => 
   },
 ])
 
-const STEPS = localized((): { title: string; text: string }[] => [
-  { title: t('home:home.installSupermixer'), text: t('home:home.runItOnYourOwnServer') },
+const STEPS = localized((): { title: string; text: ReactNode }[] => [
+  {
+    title: t('home:home.installSupermixer'),
+    text: (
+      <Trans
+        i18nKey="home:home.runItOnYourOwnServer"
+        components={{ a: <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2" /> }}
+      />
+    ),
+  },
   {
     title: t('home:home.addYourProjects'),
     text: t('home:home.connectTheSupabaseProjectsYouHave'),
@@ -119,11 +128,13 @@ function SiteHeader({ signedIn, checking }: { signedIn: boolean; checking: boole
               <Button asChild size="tiny" variant="primary">
                 <Link to="/dashboard">{t('home:home.dashboard')}</Link>
               </Button>
+              <GitHubIconLink />
               <LanguageMenu saveToAccount />
               <UserDropdown />
             </>
           ) : (
             <>
+              <GitHubIconLink />
               <LanguageMenu />
               <Button asChild size="tiny" variant="primary">
                 <Link to="/sign-in">{t('home:home.signIn')}</Link>
@@ -180,9 +191,7 @@ function Hero({ signedIn }: { signedIn: boolean }) {
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <MainAction signedIn={signedIn} />
-          <Button asChild size="medium" variant="default">
-            <a href="#features">{t('home:home.seeWhatItDoes')}</a>
-          </Button>
+          <GetItOnGitHub />
         </div>
         <p className="mt-6 text-xs text-foreground-lighter">
           {t('home:home.freeAndOpenSourceUnderThe')}
@@ -322,6 +331,9 @@ function SiteFooter({ signedIn }: { signedIn: boolean }) {
             )}
             <a href="#features" className="text-foreground-light hover:text-foreground">
               {t('home:home.features')}
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-foreground-light hover:text-foreground">
+              {t('common:github.gitHub')}
             </a>
           </nav>
         </div>

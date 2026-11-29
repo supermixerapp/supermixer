@@ -47,7 +47,13 @@
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "セルフホストの Supabase のための管理プレーン。",
-    "organizationsProjectsTeamsAndAccessControl": "運用するすべてのスタックの組織、プロジェクト、チーム、アクセス制御。"
+    "organizationsProjectsTeamsAndAccessControl": "運用するすべてのスタックの組織、プロジェクト、チーム、アクセス制御。",
+    "openSourceGetItOnGitHub": "オープンソースです。自分のサーバーで動かせます: <a>GitHub で入手</a>。"
+  },
+  "github": {
+    "supermixerOnGitHub": "GitHub の Supermixer",
+    "getItOnGitHub": "GitHub で入手",
+    "gitHub": "GitHub"
   },
   "commandMenu": {
     "search": "検索…",

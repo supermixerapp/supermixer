@@ -2,9 +2,10 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
 import { AppIcon } from '@/components/icons'
+import { GitHubIconLink, GITHUB_URL } from '@/components/layout/github-link'
 import { GlobalNotice } from '@/components/layout/global-notice'
 import { LanguageMenu } from '@/components/layout/language-menu'
-import { t } from '@/lib/i18n'
+import { t, Trans } from '@/lib/i18n'
 
 /**
  * Split layout for sign-in and invitation pages, modelled on Studio's
@@ -24,7 +25,10 @@ export function AuthLayout({ children, signedIn = false }: { children: ReactNode
           <AppIcon size={22} />
           <span className="font-heading text-[15px] font-semibold tracking-tight text-foreground">Supermixer</span>
         </Link>
-        <LanguageMenu saveToAccount={signedIn} />
+        <div className="flex items-center gap-x-2">
+          <GitHubIconLink />
+          <LanguageMenu saveToAccount={signedIn} />
+        </div>
       </header>
       <div className="flex flex-1">
         <main className="flex flex-1 shrink-0 flex-col items-center justify-center border-r bg-studio px-5 pb-12 lg:max-w-[600px]">
@@ -37,6 +41,12 @@ export function AuthLayout({ children, signedIn = false }: { children: ReactNode
           </p>
           <p className="max-w-sm text-center text-sm text-foreground-lighter">
             {t('common:authLayout.organizationsProjectsTeamsAndAccessControl')}
+          </p>
+          <p className="max-w-sm text-center text-sm text-foreground-lighter">
+            <Trans
+              i18nKey="common:authLayout.openSourceGetItOnGitHub"
+              components={{ a: <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-2" /> }}
+            />
           </p>
         </aside>
       </div>

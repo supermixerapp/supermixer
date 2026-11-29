@@ -47,7 +47,13 @@
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "El plano de gestión para tu Supabase autoalojado.",
-    "organizationsProjectsTeamsAndAccessControl": "Organizaciones, proyectos, equipos y control de acceso para cada stack que ejecutas."
+    "organizationsProjectsTeamsAndAccessControl": "Organizaciones, proyectos, equipos y control de acceso para cada stack que ejecutas.",
+    "openSourceGetItOnGitHub": "Código abierto. Ejecútalo en tus propios servidores: <a>consíguelo en GitHub</a>."
+  },
+  "github": {
+    "supermixerOnGitHub": "Supermixer en GitHub",
+    "getItOnGitHub": "Consíguelo en GitHub",
+    "gitHub": "GitHub"
   },
   "commandMenu": {
     "search": "Buscar…",
