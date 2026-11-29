@@ -46,7 +46,7 @@ Then put nginx in front (`supermixer.conf`), get a certificate, and sign in as `
 
 ## Tags
 
-- `X.Y.Z`: a release, such as `0.1.1`.
+- `X.Y.Z`: a release, such as `1.2.3`.
 - `X.Y`: the newest release in that line.
 - `latest`: the newest release.
 
