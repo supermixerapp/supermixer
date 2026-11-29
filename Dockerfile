@@ -17,7 +17,7 @@ COPY backend/go.mod backend/go.sum ./
 RUN go mod download
 COPY backend ./
 COPY --from=web /src/web/dist ./internal/webui/dist
-ARG VERSION=0.1.0
+ARG VERSION=0.1.1
 ARG TARGETOS TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w -X supermixer/internal/version.Version=${VERSION}" \
     -o /out/supermixer ./cmd/supermixer

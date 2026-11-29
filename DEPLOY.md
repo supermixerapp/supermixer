@@ -35,7 +35,7 @@ They come in the image:
 
 ```sh
 sudo mkdir -p /opt/supermixer && cd /opt/supermixer
-id=$(sudo docker create supermixer/supermixer:0.1.0)
+id=$(sudo docker create supermixer/supermixer:0.1.1)
 sudo docker cp "$id":/usr/share/supermixer/. .
 sudo docker rm "$id"
 ```
@@ -213,7 +213,7 @@ Here you provide Postgres (tested with 17), and Supermixer runs as one binary wi
 ### 1. Build a release (on your machine)
 
 ```sh
-git tag v0.1.0              # optional: names the release
+git tag v0.1.1              # optional: names the release
 make release
 ```
 
