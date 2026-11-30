@@ -47,8 +47,7 @@
   },
   "authLayout": {
     "theManagementPlaneForYourSelf": "Die Verwaltungsebene für Ihr selbst gehostetes Supabase.",
-    "organizationsProjectsTeamsAndAccessControl": "Organisationen, Projekte, Teams und Zugriffskontrolle für jeden Stack, den Sie betreiben.",
-    "openSourceGetItOnGitHub": "Open Source. Betreiben Sie es auf Ihren eigenen Servern: <a>auf GitHub holen</a>."
+    "organizationsProjectsTeamsAndAccessControl": "Organisationen, Projekte, Teams und Zugriffskontrolle für jeden Stack, den Sie betreiben."
   },
   "github": {
     "supermixerOnGitHub": "Supermixer auf GitHub",
