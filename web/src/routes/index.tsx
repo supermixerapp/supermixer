@@ -187,7 +187,7 @@ function Hero({ signedIn }: { signedIn: boolean }) {
           <Trans i18nKey="home:home.allYourSupabaseProjectsInOne" components={{ br: <br />, span: <span className="text-primary" /> }} />
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground-light sm:text-lg">
-          <Trans i18nKey="home:home.runUnlimitedSupabaseOnYourOwn" components={{ brushring: <BrushRing>{null}</BrushRing> }} />
+          <Trans i18nKey="home:home.runAsManySupabaseProjectsAsYour" components={{ brushring: <BrushRing>{null}</BrushRing> }} />
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <MainAction signedIn={signedIn} />

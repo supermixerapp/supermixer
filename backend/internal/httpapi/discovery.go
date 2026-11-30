@@ -14,7 +14,7 @@ import (
 // instance's own address, so they're built from server.public_url.
 
 // appDescription is the meta description's text too (web/index.html).
-const appDescription = "Run unlimited Supabase on your own servers. Add your projects, invite your team, " +
+const appDescription = "Run as many Supabase projects as your servers can hold. Invite your team " +
 	"and look after everything from one screen. Free and open source."
 
 const repoRaw = "https://raw.githubusercontent.com/supermixerapp/supermixer/main/"
@@ -39,8 +39,8 @@ func discoveryFiles(publicURL string, p *theme.Palette) map[string]struct {
 		"Agentmap: " + base + "/.well-known/ard.json\n"
 
 	llms := "# Supermixer\n\n" +
-		"> Supermixer is a free, open-source dashboard for self-hosted Supabase: run unlimited Supabase projects " +
-		"on your own servers, invite your team, and look after everything from one screen.\n\n" +
+		"> Supermixer is a free, open-source dashboard for self-hosted Supabase: run as many Supabase projects " +
+		"as your servers can hold, invite your team, and look after everything from one screen.\n\n" +
 		"This instance is at " + base + ". Its API is described in OpenAPI at " + specURL + "; requests need a " +
 		"personal access token (Authorization: Bearer sbp_…), made under Account › Access Tokens, and act with " +
 		"that account's roles. The source is on GitHub and runs anywhere with Docker.\n\n" +

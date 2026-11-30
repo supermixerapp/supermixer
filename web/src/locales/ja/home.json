@@ -23,7 +23,7 @@
     "goToDashboard": "ダッシュボードへ",
     "forTeamsThatRunSupabaseThemselves": "Supabase を自分で運用するチームのために",
     "allYourSupabaseProjectsInOne": "すべての Supabase プロジェクトを、<br/><span>ひとつの場所に</span>",
-    "runUnlimitedSupabaseOnYourOwn": "Supermixer で、自分のサーバーに Supabase を<brushring>無制限</brushring>に。プロジェクトを追加し、チームを招待し、すべてをひとつの画面で管理できます。",
+    "runAsManySupabaseProjectsAsYour": "サーバーが許すかぎり、Supabase プロジェクトを<brushring>いくつでも</brushring>動かせます。プロジェクトを追加し、チームを招待し、すべてをひとつの画面で管理できます。",
     "freeAndOpenSourceUnderThe": "Apache License 2.0 のもとで公開された、無料のオープンソースです。",
     "whatYouCanDoWithIt": "できること",
     "aManagementPlaneForSelfHosted": "セルフホストの Supabase のための管理プレーン。自分で運用するための便利な機能も備えています。",

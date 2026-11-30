@@ -23,7 +23,7 @@
     "goToDashboard": "Aller au tableau de bord",
     "forTeamsThatRunSupabaseThemselves": "Pour les équipes qui exploitent Supabase elles-mêmes",
     "allYourSupabaseProjectsInOne": "Tous vos projets Supabase,<br/><span>au même endroit</span>",
-    "runUnlimitedSupabaseOnYourOwn": "Exécutez Supabase en <brushring>illimité</brushring> sur vos propres serveurs avec Supermixer. Ajoutez vos projets, invitez votre équipe et gérez tout depuis un seul écran.",
+    "runAsManySupabaseProjectsAsYour": "Exécutez <brushring>autant</brushring> de projets Supabase que vos serveurs le permettent. Ajoutez vos projets, invitez votre équipe et gérez tout depuis un seul écran.",
     "freeAndOpenSourceUnderThe": "Gratuit et open source, sous licence Apache 2.0.",
     "whatYouCanDoWithIt": "Ce que vous pouvez en faire",
     "aManagementPlaneForSelfHosted": "Un plan de gestion pour Supabase auto-hébergé, avec quelques extras pour l’exploiter vous-même.",
