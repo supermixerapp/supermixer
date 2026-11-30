@@ -31,14 +31,11 @@ func discoveryFiles(publicURL string, p *theme.Palette) map[string]struct {
 	}
 	specURL := base + "/api/v1/openapi.json"
 
-	// Search engines get the homepage (everything else needs signing in) and
-	// the files meant for machines.
+	// Every crawler, search engines and AI bots alike, may fetch everything:
+	// pages that need signing in show only the sign-in form, and the API
+	// answers 401, so there's nothing private to fence off here.
 	robots := "User-agent: *\n" +
-		"Allow: /$\n" +
-		"Allow: /llms.txt\n" +
-		"Allow: /.well-known/\n" +
-		"Allow: /api/v1/openapi.json\n" +
-		"Disallow: /\n\n" +
+		"Allow: /\n\n" +
 		"Agentmap: " + base + "/.well-known/ard.json\n"
 
 	llms := "# Supermixer\n\n" +

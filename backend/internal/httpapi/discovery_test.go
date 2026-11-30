@@ -33,10 +33,14 @@ func TestDiscoveryFiles(t *testing.T) {
 	}
 
 	robots := string(body["/robots.txt"])
-	for _, line := range []string{"Allow: /$", "Disallow: /", "Agentmap: https://Sm.Example.com/.well-known/ard.json"} {
+	for _, line := range []string{"User-agent: *", "Allow: /", "Agentmap: https://Sm.Example.com/.well-known/ard.json"} {
 		if !strings.Contains(robots, line+"\n") {
 			t.Errorf("robots.txt lacks %q:\n%s", line, robots)
 		}
+	}
+	// Permissive: nothing is fenced off from search engines or AI crawlers.
+	if strings.Contains(robots, "Disallow") {
+		t.Errorf("robots.txt disallows something:\n%s", robots)
 	}
 
 	// llms.txt: an H1, then a blockquote summary, then sections of links.
