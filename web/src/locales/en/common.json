@@ -249,7 +249,8 @@
   },
   "optionalLabel": "{{label}} (optional)",
   "client": {
-    "requestFailed": "Request failed"
+    "requestFailed": "Request failed",
+    "signInToContinue": "Sign in to continue"
   },
   "gateway": {
     "requestFailed": "Request failed ({{status}})"

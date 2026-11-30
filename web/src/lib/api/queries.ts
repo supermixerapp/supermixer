@@ -1,6 +1,6 @@
 import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 
-import { api, unwrap } from './client'
+import { api, ApiError, readCookie, unwrap } from './client'
 import { t } from '@/lib/i18n'
 
 export const uiConfigQuery = queryOptions({
@@ -28,7 +28,13 @@ export const healthQuery = queryOptions({
 
 export const profileQuery = queryOptions({
   queryKey: ['profile'],
-  queryFn: () => unwrap(api.GET('/profile')),
+  // The CSRF cookie is set and cleared with the session, so without it no
+  // one is signed in: answer as the server would (401), without a request
+  // the browser would log as an error on every signed-out visit.
+  queryFn: () =>
+    readCookie('sm_csrf')
+      ? unwrap(api.GET('/profile'))
+      : Promise.reject(new ApiError(401, t('common:client.signInToContinue'))),
   staleTime: 60_000,
 })
 

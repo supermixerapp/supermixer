@@ -199,7 +199,14 @@ func (h *handlers) sessionMiddleware(next http.Handler) http.Handler {
 				if time.Since(row.Session.LastSeenAt) > time.Minute {
 					_ = h.deps.Store.Queries.TouchSession(r.Context(), row.Session.ID)
 				}
-			case !errors.Is(err, pgx.ErrNoRows):
+			case errors.Is(err, pgx.ErrNoRows):
+				// Expired, signed out elsewhere or revoked: clear the cookies,
+				// so the web app stops asking as if signed in (the CSRF
+				// cookie is its sign that a session exists).
+				for _, c := range h.clearedCookies() {
+					http.SetCookie(w, c)
+				}
+			default:
 				h.deps.Logger.ErrorContext(r.Context(), "loading session", "err", err)
 				writeError(w, http.StatusInternalServerError, "internal server error")
 				return

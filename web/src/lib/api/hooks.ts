@@ -27,8 +27,10 @@ export function useSelectedProject(): Schemas['Project'] | undefined {
 export function useSelectedOrganization(): Schemas['Organization'] | undefined {
   const { slug } = useParams({ strict: false }) as { slug?: string }
   const project = useSelectedProject()
-  const { data: orgs } = useOrganizations()
   const target = slug ?? project?.organization_slug
+  // Only pages about an organization or project need the list (not the
+  // homepage or sign-in, where it would fail for signed-out visitors).
+  const { data: orgs } = useQuery({ ...organizationsQuery, enabled: !!target })
   return target ? orgs?.find((o) => o.slug === target) : undefined
 }
 

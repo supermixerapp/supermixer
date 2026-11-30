@@ -249,7 +249,8 @@
   },
   "optionalLabel": "{{label}} (opcional)",
   "client": {
-    "requestFailed": "La solicitud falló"
+    "requestFailed": "La solicitud falló",
+    "signInToContinue": "Inicia sesión para continuar"
   },
   "gateway": {
     "requestFailed": "La solicitud falló ({{status}})"

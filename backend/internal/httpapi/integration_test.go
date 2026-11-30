@@ -593,3 +593,36 @@ func TestProfileLanguage(t *testing.T) {
 		t.Fatalf("after changing the theme: %+v", p)
 	}
 }
+
+// A browser still holding the cookies of a session that's gone (signed out
+// elsewhere, expired) is told to drop them, so the web app stops asking.
+func TestStaleSessionCookiesCleared(t *testing.T) {
+	env := newTestEnv(t)
+	c := env.client(t)
+	c.signIn("admin", adminPassword)
+	u, _ := url.Parse(env.server.URL)
+	stale := c.http.Jar.Cookies(u)
+	c.must(204, "POST", "/auth/sign-out", nil, nil)
+
+	req, _ := http.NewRequest("GET", env.server.URL+"/api/v1/profile", nil)
+	for _, ck := range stale {
+		req.AddCookie(ck)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != 401 {
+		t.Fatalf("stale session = %d, want 401", resp.StatusCode)
+	}
+	cleared := map[string]bool{}
+	for _, ck := range resp.Cookies() {
+		if ck.MaxAge < 0 {
+			cleared[ck.Name] = true
+		}
+	}
+	if !cleared[sessionCookie] || !cleared[csrfCookie] {
+		t.Errorf("cookies not cleared: %v", resp.Header.Values("Set-Cookie"))
+	}
+}

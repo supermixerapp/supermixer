@@ -249,7 +249,8 @@
   },
   "optionalLabel": "{{label}} (optional)",
   "client": {
-    "requestFailed": "Anfrage fehlgeschlagen"
+    "requestFailed": "Anfrage fehlgeschlagen",
+    "signInToContinue": "Melden Sie sich an, um fortzufahren"
   },
   "gateway": {
     "requestFailed": "Anfrage fehlgeschlagen ({{status}})"

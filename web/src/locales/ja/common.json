@@ -249,7 +249,8 @@
   },
   "optionalLabel": "{{label}}（任意）",
   "client": {
-    "requestFailed": "リクエストに失敗しました"
+    "requestFailed": "リクエストに失敗しました",
+    "signInToContinue": "続行するにはサインインしてください"
   },
   "gateway": {
     "requestFailed": "リクエストに失敗しました（{{status}}）"

@@ -249,7 +249,8 @@
   },
   "optionalLabel": "{{label}} (facultatif)",
   "client": {
-    "requestFailed": "La requête a échoué"
+    "requestFailed": "La requête a échoué",
+    "signInToContinue": "Connectez-vous pour continuer"
   },
   "gateway": {
     "requestFailed": "La requête a échoué ({{status}})"
