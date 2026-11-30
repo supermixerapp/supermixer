@@ -2,6 +2,8 @@ package httpapi
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"io/fs"
 	"net/http"
@@ -39,6 +41,9 @@ type spaHandler struct {
 	// devWeb, when set (server.dev_web_url), is the Vite dev server: pages
 	// are sent there instead.
 	devWeb string
+	// etags of the files outside assets/ (theme-init.js and the like), whose
+	// names don't change when their contents do.
+	etags map[string]string
 }
 
 func newSPAHandler(files fs.FS, defaultTheme, themeColor, devWeb string) *spaHandler {
@@ -50,6 +55,17 @@ func newSPAHandler(files fs.FS, defaultTheme, themeColor, devWeb string) *spaHan
 		raw = bytes.ReplaceAll(raw, []byte(defaultThemePlaceholder), []byte(defaultTheme))
 		h.index = bytes.ReplaceAll(raw, []byte(themeColorPlaceholder), []byte(themeColor))
 	}
+	h.etags = map[string]string{}
+	_ = fs.WalkDir(files, ".", func(name string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || strings.HasPrefix(name, "assets/") {
+			return nil
+		}
+		if body, err := fs.ReadFile(files, name); err == nil {
+			sum := sha256.Sum256(body)
+			h.etags[name] = `"` + hex.EncodeToString(sum[:8]) + `"`
+		}
+		return nil
+	})
 	return h
 }
 
@@ -88,6 +104,13 @@ func (h *spaHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				if strings.HasPrefix(name, "assets/") {
 					// Vite fingerprints everything under assets/.
 					w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+				} else {
+					// Same names across releases: browsers keep a copy and
+					// check it each time (ServeFileFS answers 304 on a match).
+					w.Header().Set("Cache-Control", "no-cache")
+					if tag, ok := h.etags[name]; ok {
+						w.Header().Set("ETag", tag)
+					}
 				}
 				http.ServeFileFS(w, r, h.files, name)
 				return
