@@ -428,12 +428,13 @@ func (h *handlers) restorePending(ctx context.Context, ref, pending string, log 
 }
 
 func (h *handlers) RestoreBackupToNewProject(ctx context.Context, req api.RestoreBackupToNewProjectRequestObject) (api.RestoreBackupToNewProjectResponseObject, error) {
-	if !h.deps.Config.Provisioning.Enabled {
-		return nil, errProvisioningOff()
-	}
+	// Access first, so an outsider learns nothing, not even this setting.
 	a, p, err := h.managedBackups(ctx, req.Ref, rbac.ProjectUpdate, "restore this project's backups")
 	if err != nil {
 		return nil, err
+	}
+	if !h.deps.Config.Provisioning.Enabled {
+		return nil, errProvisioningOff()
 	}
 	b, err := h.completedBackup(ctx, p, req.Id)
 	if err != nil {

@@ -107,13 +107,13 @@ func (h *handlers) stackFeatures(ref string) (studio, logs bool) {
 }
 
 func (h *handlers) CreateStack(ctx context.Context, req api.CreateStackRequestObject) (api.CreateStackResponseObject, error) {
-	pv := h.deps.Config.Provisioning
-	if !pv.Enabled {
-		return nil, errProvisioningOff()
-	}
+	// Access first, so an outsider learns nothing, not even this setting.
 	a, err := h.loadOrg(ctx, req.Slug, rbac.ProjectsCreate, "add projects")
 	if err != nil {
 		return nil, err
+	}
+	if !h.deps.Config.Provisioning.Enabled {
+		return nil, errProvisioningOff()
 	}
 	out, err := h.createStack(ctx, a, req.Body.Name, deref(req.Body.DatabasePassword), nil, nil)
 	if err != nil {
