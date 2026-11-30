@@ -44,7 +44,7 @@ They come in the image:
 
 ```sh
 sudo mkdir -p /opt/supermixer && cd /opt/supermixer
-id=$(sudo docker create supermixer/supermixer:0.2.4)
+id=$(sudo docker create supermixer/supermixer:0.2.5)
 sudo docker cp "$id":/usr/share/supermixer/. .
 sudo docker rm "$id"
 ```
@@ -214,8 +214,8 @@ replaces existing secrets.
 
 ### Publishing a version (maintainers)
 
-`git tag v0.2.4 && git push origin v0.2.4`: GitHub Actions builds the image for amd64 and arm64 and pushes it to
-Docker Hub as `supermixer/supermixer:0.2.4` (the repository needs the secrets `DOCKERHUB_USERNAME` and
+`git tag v0.2.5 && git push origin v0.2.5`: GitHub Actions builds the image for amd64 and arm64 and pushes it to
+Docker Hub as `supermixer/supermixer:0.2.5` (the repository needs the secrets `DOCKERHUB_USERNAME` and
 `DOCKERHUB_TOKEN`). Or by hand: `docker login`, then `make image-push`.
 
 ## Without Docker: binary and systemd
@@ -227,7 +227,7 @@ If Supermixer will create stacks on this server, install Docker and raise the fi
 ### 1. Build a release (on your machine)
 
 ```sh
-git tag v0.2.4              # optional: names the release
+git tag v0.2.5              # optional: names the release
 make release
 ```
 

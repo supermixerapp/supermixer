@@ -2,4 +2,4 @@
 // -ldflags "-X supermixer/internal/version.Version=v1.2.3".
 package version
 
-var Version = "0.2.4-dev"
+var Version = "0.2.5-dev"
