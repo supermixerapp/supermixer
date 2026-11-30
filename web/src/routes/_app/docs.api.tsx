@@ -66,6 +66,7 @@ const EXTRA = localized((): Section[] => [
         methods: ['GET'],
         path: '/openapi.json',
         purpose: tr('docs:docsApi.thisApiSOpenapiDescriptionWith'),
+        public: true,
       },
       {
         methods: ['GET'],

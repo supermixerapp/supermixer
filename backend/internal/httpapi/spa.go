@@ -13,6 +13,10 @@ import (
 // appearance.default_theme so the first paint uses the right theme.
 const defaultThemePlaceholder = "%SM_DEFAULT_THEME%"
 
+// themeColorPlaceholder is replaced with appearance.brand_color, for the
+// theme-color meta tag (browsers tint their bars with it).
+const themeColorPlaceholder = "%SM_THEME_COLOR%"
+
 const notBuiltPage = `<!doctype html><html><head><meta charset="utf-8"><title>Supermixer</title></head>
 <body style="font-family:system-ui;background:#121212;color:#fafafa;padding:3rem">
 <h1 style="font-weight:500">Supermixer API is running</h1>
@@ -22,7 +26,10 @@ and open the Vite server (http://localhost:5173). For a release build, run <code
 
 // devProxied are the path prefixes web/vite.config.ts proxies to this
 // server; keep them in step.
-var devProxied = []string{"/api", "/v1", "/theme.css", "/favicon.svg"}
+var devProxied = []string{
+	"/api", "/v1", "/theme.css", "/favicon.svg", "/robots.txt", "/llms.txt", "/.well-known/",
+	"/manifest.webmanifest", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png",
+}
 
 // spaHandler serves the built React app: real files directly, any other
 // non-API path as index.html so client-side routes work on reload.
@@ -34,13 +41,14 @@ type spaHandler struct {
 	devWeb string
 }
 
-func newSPAHandler(files fs.FS, defaultTheme, devWeb string) *spaHandler {
+func newSPAHandler(files fs.FS, defaultTheme, themeColor, devWeb string) *spaHandler {
 	h := &spaHandler{files: files, devWeb: strings.TrimRight(devWeb, "/")}
 	if files == nil {
 		return h
 	}
 	if raw, err := fs.ReadFile(files, "index.html"); err == nil {
-		h.index = bytes.ReplaceAll(raw, []byte(defaultThemePlaceholder), []byte(defaultTheme))
+		raw = bytes.ReplaceAll(raw, []byte(defaultThemePlaceholder), []byte(defaultTheme))
+		h.index = bytes.ReplaceAll(raw, []byte(themeColorPlaceholder), []byte(themeColor))
 	}
 	return h
 }

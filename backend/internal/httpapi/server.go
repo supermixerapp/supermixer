@@ -175,7 +175,8 @@ func New(deps Deps) http.Handler {
 		r.Post("/profile/identities/{provider}/connect", h.ssoConnect)
 		// The private CA ([tls] ca_file), for clients to trust; public.
 		r.Get("/tls/ca.pem", h.caCertificate)
-		// This API's OpenAPI description, for docs and client generators.
+		// This API's OpenAPI description, for docs, client generators and AI
+		// agents (the ARD manifest points here); public, as it is on GitHub.
 		r.Get("/openapi.json", func(w http.ResponseWriter, _ *http.Request) {
 			spec, err := api.GetSwagger()
 			if err != nil {
@@ -204,8 +205,15 @@ func New(deps Deps) http.Handler {
 		r.Get(path, h)
 		r.Head(path, h)
 	}
+	// robots.txt, llms.txt, the ARD manifest, the web app manifest and the
+	// app icons (discovery.go).
+	for path, f := range discoveryFiles(deps.Config.Server.PublicURL, deps.Palette) {
+		h := staticBytes(f.contentType, f.body)
+		r.Get(path, h)
+		r.Head(path, h)
+	}
 
-	r.NotFound(newSPAHandler(deps.WebUI, deps.Config.Appearance.DefaultTheme, deps.Config.Server.DevWebURL).ServeHTTP)
+	r.NotFound(newSPAHandler(deps.WebUI, deps.Config.Appearance.DefaultTheme, deps.Palette.Brand.Hex(), deps.Config.Server.DevWebURL).ServeHTTP)
 	return r
 }
 

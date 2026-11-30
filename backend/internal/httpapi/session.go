@@ -83,6 +83,9 @@ func publicRoute(method, path string) bool {
 	// The global notice is for everyone, the homepage's visitors too.
 	case method == http.MethodGet && (p == "/health" || p == "/ui-config" || p == "/notice"):
 		return true
+	// The API's description: the same file is in the public repository.
+	case method == http.MethodGet && p == "/openapi.json":
+		return true
 	// The private CA, to trust before signing in.
 	case method == http.MethodGet && p == "/tls/ca.pem":
 		return true

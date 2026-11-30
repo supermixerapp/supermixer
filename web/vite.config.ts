@@ -9,7 +9,9 @@ import { parse } from 'smol-toml'
 import { defineConfig, type Plugin } from 'vite'
 import svgr from 'vite-plugin-svgr'
 
-// The Go backend serves the API, the generated /theme.css and /favicon.svg.
+// The Go backend serves the API and the generated files: /theme.css,
+// /favicon.svg, the app icons and manifest, robots.txt, llms.txt and
+// /.well-known/ard.json. Keep the list in step with devProxied (spa.go).
 const backend = process.env.SUPERMIXER_DEV_BACKEND ?? 'http://localhost:8080'
 
 // HTTPS for the dev server, when given a certificate (E2E_TLS=1 make e2e).
@@ -20,11 +22,15 @@ const https =
     : undefined
 
 /**
- * In production the Go server replaces %SM_DEFAULT_THEME% in index.html with
- * appearance.default_theme. Do the same in dev, reading the repo-root
- * .env.toml (or $SUPERMIXER_CONFIG), with the same environment override.
+ * In production the Go server replaces %SM_DEFAULT_THEME% and %SM_THEME_COLOR%
+ * in index.html with appearance.default_theme and brand_color. Do the same in
+ * dev, reading the repo-root .env.toml (or $SUPERMIXER_CONFIG), with the same
+ * environment overrides.
  */
-type DevConfig = { appearance?: { default_theme?: string }; server?: { dev_web_url?: string } }
+type DevConfig = {
+  appearance?: { default_theme?: string; brand_color?: string }
+  server?: { dev_web_url?: string }
+}
 
 function devConfig(): DevConfig {
   const path = process.env.SUPERMIXER_CONFIG ?? fileURLToPath(new URL('../.env.toml', import.meta.url))
@@ -33,6 +39,11 @@ function devConfig(): DevConfig {
   } catch {
     return {}
   }
+}
+
+/** appearance.brand_color, for the theme-color meta tag, as in production. */
+function devThemeColor(): string {
+  return process.env.SUPERMIXER_APPEARANCE_BRAND_COLOR || devConfig().appearance?.brand_color || '#0019A8'
 }
 
 function devDefaultTheme(): string {
@@ -64,7 +75,7 @@ function defaultThemePlugin(): Plugin {
     name: 'supermixer-default-theme',
     apply: 'serve',
     transformIndexHtml(html) {
-      return html.replaceAll('%SM_DEFAULT_THEME%', devDefaultTheme())
+      return html.replaceAll('%SM_DEFAULT_THEME%', devDefaultTheme()).replaceAll('%SM_THEME_COLOR%', devThemeColor())
     },
   }
 }
@@ -90,6 +101,13 @@ export default defineConfig({
       '/v1': backend,
       '/theme.css': backend,
       '/favicon.svg': backend,
+      '/robots.txt': backend,
+      '/llms.txt': backend,
+      '/.well-known/': backend,
+      '/manifest.webmanifest': backend,
+      '/apple-touch-icon.png': backend,
+      '/icon-192.png': backend,
+      '/icon-512.png': backend,
     },
   },
   build: {
