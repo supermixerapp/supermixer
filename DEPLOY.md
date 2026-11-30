@@ -28,6 +28,15 @@ connections. Supermixer listens on 127.0.0.1 for nginx; its database has no port
   If you add an IPv6 (AAAA) record, it must point at this server too.
 - For more than about 25 stacks, give Docker more network room first: see "Room for more than about 30 stacks" in
   the README.
+- Raise the kernel's limit on file watchers. Every stack's API gateway watches its config files, and the default
+  limit (128 per user on most distributions) runs out at about five stacks: the next one fails to start, with
+  `assert failure: inotify_fd_ >= 0` in its `api-gw` log. This sets a higher limit now and after every reboot:
+  ```sh
+  printf 'fs.inotify.max_user_instances = 1024\nfs.inotify.max_user_watches = 524288\n' \
+    | sudo tee /etc/sysctl.d/90-supermixer.conf
+  sudo sysctl --system
+  sysctl fs.inotify.max_user_instances      # must print 1024
+  ```
 
 ### 1. Get the files
 
@@ -212,6 +221,8 @@ Docker Hub as `supermixer/supermixer:0.2.4` (the repository needs the secrets `D
 ## Without Docker: binary and systemd
 
 Here you provide Postgres (tested with 17), and Supermixer runs as one binary with the web app built in.
+If Supermixer will create stacks on this server, install Docker and raise the file-watcher limit first, as in
+[Before you start](#before-you-start) above.
 
 ### 1. Build a release (on your machine)
 
